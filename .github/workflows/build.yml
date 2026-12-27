@@ -1,0 +1,30 @@
+name: Build Sealed iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate curriculum and project
+        run: python3 scripts/validate.py
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Compile for iOS Simulator
+        run: |
+          xcodebuild -project Sealed.xcodeproj -scheme Sealed -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$PWD/build/Simulator" CODE_SIGNING_ALLOWED=NO build
+      - name: Compile and package device IPA
+        run: bash scripts/build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sealed-unsigned-IPA
+          path: build/Sealed-unsigned.ipa
+          if-no-files-found: error

@@ -1,0 +1,1508 @@
+{
+  "lessons": [
+    {
+      "id": "call",
+      "title": "Called by God",
+      "subtitle": "Your adult journey into deeper faith",
+      "section": "Foundations",
+      "minutes": 8,
+      "scripture": "John 15:9–17 · Acts 2:37–42",
+      "ccc": "CCC 1–3, 26–30, 1309",
+      "paragraphs": [
+        "Confirmation is not a graduation from church or an award for knowing enough facts. It is a sacrament in which God strengthens a baptized Christian for a lifelong relationship with Christ and a life of witness. Your questions, responsibilities, and experiences as an adult belong in this preparation.",
+        "Begin with your parish. If you were baptized Catholic but never confirmed, your path may be an adult Confirmation program. If you were baptized in another Christian tradition or have not been baptized, ask about the Order of Christian Initiation of Adults (OCIA). Your priest or formation director will help determine the appropriate path and verify your sacramental history.",
+        "Learning matters, but so do worship, prayer, repentance, service, and belonging to a community. Ask the Holy Spirit to help you become receptive to God's grace rather than treating preparation as a checklist alone."
+      ],
+      "keyPoints": [
+        "Confirmation is a beginning of deeper discipleship, not an ending.",
+        "Your parish helps discern your sacramental path.",
+        "Faith has intellectual, spiritual, and practical dimensions."
+      ],
+      "reflection": "What draws me toward Confirmation now? What hopes or questions do I bring?",
+      "practice": "Contact your parish and set aside five minutes for prayer each day.",
+      "questions": [
+        {
+          "id": "call-1",
+          "question": "What is the purpose of Confirmation?",
+          "choices": [
+            "To earn a certificate of graduation",
+            "To strengthen baptismal life and Christian witness",
+            "To replace Baptism",
+            "To end the need for formation"
+          ],
+          "correct": 1,
+          "explanation": "Confirmation strengthens grace already received in Baptism and equips us to live as witnesses."
+        },
+        {
+          "id": "call-2",
+          "question": "Who helps determine your appropriate preparation path?",
+          "choices": [
+            "An online quiz",
+            "Your employer",
+            "Your parish priest or initiation director",
+            "Your sponsor alone"
+          ],
+          "correct": 2,
+          "explanation": "The parish can verify sacramental history and guide the process."
+        },
+        {
+          "id": "call-3",
+          "question": "What best belongs in adult preparation?",
+          "choices": [
+            "Study, prayer, worship, repentance and service",
+            "Memorization alone",
+            "Only attending one ceremony",
+            "Avoiding difficult questions"
+          ],
+          "correct": 0,
+          "explanation": "Formation involves the whole person and a Christian way of life."
+        }
+      ]
+    },
+    {
+      "id": "trinity",
+      "title": "One God, three Persons",
+      "subtitle": "Father, Son and Holy Spirit",
+      "section": "Foundations",
+      "minutes": 10,
+      "scripture": "Matthew 28:16–20 · John 14:15–26",
+      "ccc": "CCC 232–267",
+      "paragraphs": [
+        "Catholic faith professes one God in three distinct Persons: Father, Son, and Holy Spirit. The Persons share the one divine nature; they are not three separate gods, and they are not merely three masks worn by one Person.",
+        "The Father sends the Son for our salvation. The eternal Son becomes truly human in Jesus Christ without ceasing to be truly God. The Holy Spirit is fully divine and works in the Church and in our hearts. The Christian life is a response to the love of the Trinity.",
+        "The Sign of the Cross is a short profession of this faith. As you pray it, remember that you were baptized in the name of the Father and of the Son and of the Holy Spirit."
+      ],
+      "keyPoints": [
+        "One divine nature; three distinct Persons.",
+        "Jesus Christ is truly God and truly human.",
+        "The Holy Spirit is a divine Person, not an impersonal energy."
+      ],
+      "reflection": "How does knowing God is communion and love shape the way I relate to others?",
+      "practice": "Make the Sign of the Cross slowly at the beginning and end of your prayer.",
+      "questions": [
+        {
+          "id": "trinity-1",
+          "question": "How many gods does Catholic faith profess?",
+          "choices": [
+            "One",
+            "Three",
+            "Two",
+            "Many"
+          ],
+          "correct": 0,
+          "explanation": "The Trinity is one God in three Persons."
+        },
+        {
+          "id": "trinity-2",
+          "question": "Who is the Holy Spirit?",
+          "choices": [
+            "An angel",
+            "A metaphor only",
+            "A created force",
+            "A divine Person"
+          ],
+          "correct": 3,
+          "explanation": "The Holy Spirit is fully God, equal in divinity with the Father and the Son."
+        },
+        {
+          "id": "trinity-3",
+          "question": "What does the Incarnation mean?",
+          "choices": [
+            "God ceased to be divine",
+            "The Son of God became truly human",
+            "Jesus was only a prophet",
+            "The Father became an angel"
+          ],
+          "correct": 1,
+          "explanation": "The eternal Son took human nature while remaining truly divine."
+        }
+      ]
+    },
+    {
+      "id": "jesus",
+      "title": "Jesus Christ and salvation",
+      "subtitle": "The Gospel at the center",
+      "section": "Foundations",
+      "minutes": 10,
+      "scripture": "Luke 24:13–35 · Romans 5:6–11",
+      "ccc": "CCC 422–682",
+      "paragraphs": [
+        "Jesus is the Christ, the promised Messiah. He reveals the Father through his life, teaching, healing, mercy, death and resurrection. The heart of the Gospel is that God acts to rescue us from sin and reconcile us to himself.",
+        "The Paschal Mystery includes Christ's suffering, death, Resurrection and Ascension. His Resurrection is not simply a symbol of hope: the Church professes that Jesus truly rose from the dead. In Baptism we participate in his death and new life.",
+        "Faith is a response to God's initiative. Grace does not remove our freedom; it enables us to respond in love. We turn from sin, trust Christ, and follow him in our daily lives."
+      ],
+      "keyPoints": [
+        "Christ is the center of catechesis.",
+        "The Paschal Mystery is central to salvation.",
+        "Grace invites a free response of faith and conversion."
+      ],
+      "reflection": "What part of Christ's life speaks most strongly to my life right now?",
+      "practice": "Read the Emmaus story and imagine sharing your concerns with Jesus.",
+      "questions": [
+        {
+          "id": "jesus-1",
+          "question": "What is central to the Paschal Mystery?",
+          "choices": [
+            "The founding of a political kingdom",
+            "The life of a modern saint",
+            "Christ's suffering, death, Resurrection and Ascension",
+            "Only Jesus' childhood"
+          ],
+          "correct": 2,
+          "explanation": "Christ's saving work through his passage from death to glory is the heart of Christian faith."
+        },
+        {
+          "id": "jesus-2",
+          "question": "What is grace?",
+          "choices": [
+            "God's free gift of help and participation in his life",
+            "A score that earns salvation",
+            "A personality trait",
+            "A reward for perfection"
+          ],
+          "correct": 0,
+          "explanation": "Grace is God's freely given assistance and life, not something we earn by ourselves."
+        },
+        {
+          "id": "jesus-3",
+          "question": "How does Catholic faith understand the Resurrection?",
+          "choices": [
+            "As merely a metaphor",
+            "As a seasonal tradition",
+            "As a dream of the disciples",
+            "As Christ truly rising from the dead"
+          ],
+          "correct": 3,
+          "explanation": "The Resurrection is an actual saving event and foundational Christian belief."
+        }
+      ]
+    },
+    {
+      "id": "revelation",
+      "title": "Scripture and Tradition",
+      "subtitle": "How the Church receives the faith",
+      "section": "Foundations",
+      "minutes": 9,
+      "scripture": "2 Timothy 3:14–17 · 2 Thessalonians 2:15",
+      "ccc": "CCC 74–141",
+      "paragraphs": [
+        "God makes himself known through revelation, fulfilled in Jesus Christ. Sacred Scripture is inspired by God and was written through human authors. The Catholic Bible has 46 books in the Old Testament and 27 in the New Testament.",
+        "Sacred Tradition is the living transmission of the apostolic faith, distinct from changeable local customs. Scripture and Tradition belong together. The Magisterium, the teaching office exercised by the bishops in communion with the pope, serves the Word of God by authentically interpreting it.",
+        "When you read the Bible, pay attention to literary genre, historical circumstances, the unity of Scripture, and the Church's faith. Lectio divina is a simple practice: read a passage, meditate on it, pray in response, and rest with God."
+      ],
+      "keyPoints": [
+        "The Catholic Bible contains 73 books.",
+        "Scripture and Sacred Tradition transmit the one deposit of faith.",
+        "The Magisterium serves the Word of God."
+      ],
+      "reflection": "Which question about Catholic teaching would I like to bring to my sponsor or catechist?",
+      "practice": "Read a short Gospel passage using the four movements of lectio divina.",
+      "questions": [
+        {
+          "id": "revelation-1",
+          "question": "How many books are in the Catholic Bible?",
+          "choices": [
+            "66",
+            "27",
+            "73",
+            "46"
+          ],
+          "correct": 2,
+          "explanation": "The Catholic canon contains 46 Old Testament and 27 New Testament books."
+        },
+        {
+          "id": "revelation-2",
+          "question": "What is Sacred Tradition?",
+          "choices": [
+            "Every local custom",
+            "Living transmission of the apostolic faith",
+            "A replacement for Scripture",
+            "A set of private opinions"
+          ],
+          "correct": 1,
+          "explanation": "Sacred Tradition hands on the faith entrusted to the apostles."
+        },
+        {
+          "id": "revelation-3",
+          "question": "What is the Magisterium?",
+          "choices": [
+            "The Church's authentic teaching office",
+            "A book of parish schedules",
+            "A personal Bible translation",
+            "A sacrament"
+          ],
+          "correct": 0,
+          "explanation": "The bishops in communion with the pope exercise the Church's teaching office."
+        }
+      ]
+    },
+    {
+      "id": "church",
+      "title": "The Catholic Church",
+      "subtitle": "Belonging, unity and mission",
+      "section": "Foundations",
+      "minutes": 9,
+      "scripture": "1 Corinthians 12:12–27 · Matthew 16:13–19",
+      "ccc": "CCC 751–945",
+      "paragraphs": [
+        "The Church is the People of God, the Body of Christ, and the Temple of the Holy Spirit. Jesus calls disciples into a community, not isolated spiritual lives. Through the Church we receive the sacraments, hear the Gospel, and are sent to love and serve.",
+        "The Creed describes the Church as one, holy, catholic and apostolic. These marks speak of her unity in Christ, her calling and gifts of holiness, her universality, and her continuity with the apostles. The holiness of the Church does not mean every member always acts rightly.",
+        "The pope and bishops serve the Church in communion. Priests and deacons have distinct ordained ministries. Lay Catholics are called to holiness and to bring Christ into their families, workplaces, civic life and communities."
+      ],
+      "keyPoints": [
+        "One, holy, catholic and apostolic are the four marks.",
+        "Every baptized person has a vocation to holiness.",
+        "The parish is a concrete place of worship, formation and service."
+      ],
+      "reflection": "Where could I build meaningful relationships within my parish?",
+      "practice": "Introduce yourself to a parishioner or ask about an adult formation group.",
+      "questions": [
+        {
+          "id": "church-1",
+          "question": "Which are the four marks of the Church?",
+          "choices": [
+            "Hopeful, modern, large, organized",
+            "One, holy, catholic, apostolic",
+            "Local, private, moral, ancient",
+            "Faith, hope, charity, courage"
+          ],
+          "correct": 1,
+          "explanation": "The four marks are named in the Creed."
+        },
+        {
+          "id": "church-2",
+          "question": "What does catholic mean in the marks of the Church?",
+          "choices": [
+            "Secret",
+            "National",
+            "Universal",
+            "Limited"
+          ],
+          "correct": 2,
+          "explanation": "Catholic expresses the universality of the Church and her mission."
+        },
+        {
+          "id": "church-3",
+          "question": "Who is called to holiness?",
+          "choices": [
+            "The ordained only",
+            "People who never struggle",
+            "Saints only",
+            "All the faithful"
+          ],
+          "correct": 3,
+          "explanation": "Lay and ordained Catholics alike are called to holiness."
+        }
+      ]
+    },
+    {
+      "id": "sacraments",
+      "title": "The seven sacraments",
+      "subtitle": "Visible signs of God's grace",
+      "section": "Sacramental Life",
+      "minutes": 12,
+      "scripture": "John 3:1–8 · James 5:13–16",
+      "ccc": "CCC 1113–1134, 1210–1211",
+      "paragraphs": [
+        "The sacraments are effective signs of grace instituted by Christ and entrusted to the Church. Through their visible signs Christ acts. Their fruit in us calls for a receptive disposition, not magical thinking.",
+        "The seven sacraments are grouped into initiation (Baptism, Confirmation, Eucharist), healing (Penance or Reconciliation, Anointing of the Sick), and service of communion and mission (Holy Orders and Matrimony). Baptism, Confirmation and Holy Orders impart a permanent sacramental character and are not repeated.",
+        "Baptism is the beginning of sacramental life. Confirmation strengthens baptismal grace. The Eucharist is the culmination of Christian initiation and nourishes the life of the Church."
+      ],
+      "keyPoints": [
+        "Three sacraments of initiation.",
+        "Two sacraments of healing.",
+        "Two sacraments at the service of communion."
+      ],
+      "reflection": "How have sacramental celebrations or preparation shaped my understanding of God?",
+      "practice": "Review the seven sacraments until you can name each group.",
+      "questions": [
+        {
+          "id": "sacraments-1",
+          "question": "Which are the sacraments of initiation?",
+          "choices": [
+            "Baptism, Confirmation, Eucharist",
+            "Penance, Anointing, Matrimony",
+            "Holy Orders, Matrimony, Baptism",
+            "Eucharist, Penance, Holy Orders"
+          ],
+          "correct": 0,
+          "explanation": "These three belong together in Christian initiation."
+        },
+        {
+          "id": "sacraments-2",
+          "question": "Which sacrament is one of healing?",
+          "choices": [
+            "Confirmation",
+            "Matrimony",
+            "Holy Orders",
+            "Reconciliation"
+          ],
+          "correct": 3,
+          "explanation": "Reconciliation restores fellowship with God and the Church after sin."
+        },
+        {
+          "id": "sacraments-3",
+          "question": "Which sacraments cannot be repeated?",
+          "choices": [
+            "Eucharist and Reconciliation",
+            "Baptism, Confirmation and Holy Orders",
+            "All seven",
+            "Anointing and Matrimony"
+          ],
+          "correct": 1,
+          "explanation": "These sacraments impart an indelible character."
+        }
+      ]
+    },
+    {
+      "id": "mass",
+      "title": "The Mass and Eucharist",
+      "subtitle": "Source and summit of Catholic life",
+      "section": "Sacramental Life",
+      "minutes": 12,
+      "scripture": "John 6:48–58 · 1 Corinthians 11:23–29",
+      "ccc": "CCC 1322–1419",
+      "paragraphs": [
+        "The Mass is the Church's central act of worship. The Liturgy of the Word includes Scripture and its proclamation; the Liturgy of the Eucharist includes the offering, Eucharistic Prayer and Holy Communion. Introductory and concluding rites frame the celebration.",
+        "In the Eucharist the Church teaches that Jesus Christ is truly and substantially present under the appearances of bread and wine. The change of the whole substance of bread and wine into Christ's Body and Blood is called transubstantiation; their sensible appearances remain. The one sacrifice of Christ is made sacramentally present, not repeated.",
+        "Catholics ordinarily participate in Mass on Sundays and holy days of obligation, unless excused for a serious reason or dispensed. Those receiving Communion should be properly disposed, observe the Eucharistic fast and not be conscious of unconfessed mortal sin, subject to the Church's stated exceptions. If you are unsure whether you may receive Communion, ask your priest."
+      ],
+      "keyPoints": [
+        "The two principal parts are Word and Eucharist.",
+        "Christ is truly present in the Eucharist.",
+        "Prepare to receive reverently and according to Church discipline."
+      ],
+      "reflection": "How might I participate more intentionally in the Mass rather than simply attend?",
+      "practice": "Before Sunday Mass, read the readings and bring one intention to prayer.",
+      "questions": [
+        {
+          "id": "mass-1",
+          "question": "What does the Church teach about the Eucharist?",
+          "choices": [
+            "Only bread and wine remain in substance",
+            "It is only a reminder",
+            "Christ is truly and substantially present",
+            "It is an optional symbol"
+          ],
+          "correct": 2,
+          "explanation": "Catholics profess Christ's Real Presence under the appearances of bread and wine."
+        },
+        {
+          "id": "mass-2",
+          "question": "What are the two main parts of Mass?",
+          "choices": [
+            "Procession and dismissal",
+            "Liturgy of the Word and Liturgy of the Eucharist",
+            "Rosary and Benediction",
+            "Baptism and Confirmation"
+          ],
+          "correct": 1,
+          "explanation": "Together they form one act of worship."
+        },
+        {
+          "id": "mass-3",
+          "question": "What should you do if unsure whether you can receive Communion?",
+          "choices": [
+            "Assume everyone should receive",
+            "Skip Mass indefinitely",
+            "Ask a friend to decide",
+            "Seek guidance from your priest"
+          ],
+          "correct": 3,
+          "explanation": "The priest can help you understand Catholic discipline and your circumstances."
+        }
+      ]
+    },
+    {
+      "id": "mercy",
+      "title": "Reconciliation and mercy",
+      "subtitle": "Returning to God with confidence",
+      "section": "Sacramental Life",
+      "minutes": 11,
+      "scripture": "John 20:19–23 · Luke 15:11–32",
+      "ccc": "CCC 1422–1498, 1854–1864, 1310",
+      "paragraphs": [
+        "Sin damages our relationship with God and neighbor. Mortal sin involves grave matter, sufficient knowledge and deliberate consent. Venial sin wounds charity without destroying it. A thoughtful examination of conscience seeks truth and healing, not fear or perfectionism.",
+        "In the sacrament of Penance, a penitent expresses contrition, confesses sins to a priest, receives absolution, and undertakes satisfaction or penance. Confession is a place of mercy. A priest is bound by the sacramental seal. Bring questions about past sins or uncertainty to him.",
+        "Before Confirmation, the Church calls candidates to be in a state of grace and encourages sacramental Penance. If you have never been to confession, or it has been years, tell the priest; he can guide you through it. If you are not yet baptized or Catholic, ask your formation director how to prepare appropriately."
+      ],
+      "keyPoints": [
+        "Mortal sin has three conditions: grave matter, full knowledge, deliberate consent.",
+        "Contrition, confession, absolution and satisfaction are key aspects.",
+        "God's mercy is the focus, not anxiety."
+      ],
+      "reflection": "What relationships or habits do I need to bring honestly before God?",
+      "practice": "Review the examination of conscience in the Prayer tab and ask your parish about confession.",
+      "questions": [
+        {
+          "id": "mercy-1",
+          "question": "What are the three conditions of mortal sin?",
+          "choices": [
+            "Bad intentions, anger, regret",
+            "Grave matter, full knowledge, deliberate consent",
+            "Any mistake, uncertainty, temptation",
+            "Grave matter alone"
+          ],
+          "correct": 1,
+          "explanation": "All three conditions are required for mortal sin."
+        },
+        {
+          "id": "mercy-2",
+          "question": "Who grants sacramental absolution in confession?",
+          "choices": [
+            "A sponsor",
+            "A parish volunteer",
+            "The priest, acting through Christ's ministry",
+            "Yourself"
+          ],
+          "correct": 2,
+          "explanation": "Christ forgives through the ordained priest's ministry in the sacrament."
+        },
+        {
+          "id": "mercy-3",
+          "question": "What is a good step before Confirmation for a baptized Catholic?",
+          "choices": [
+            "Prepare through prayer and Reconciliation",
+            "Keep all concerns secret from the priest",
+            "Avoid examining your conscience",
+            "Repeat Baptism"
+          ],
+          "correct": 0,
+          "explanation": "The Church recommends Penance and calls for receiving Confirmation in a state of grace."
+        }
+      ]
+    },
+    {
+      "id": "spirit",
+      "title": "The Holy Spirit",
+      "subtitle": "Pentecost and the life of grace",
+      "section": "Confirmation",
+      "minutes": 10,
+      "scripture": "Acts 2:1–13 · John 14:15–27",
+      "ccc": "CCC 683–747, 1286–1289, 1302",
+      "paragraphs": [
+        "Jesus promised the disciples the Holy Spirit. At Pentecost the Spirit empowered them to proclaim the Gospel to people from many nations. The event is a powerful sign of the Church's mission to all peoples.",
+        "The Holy Spirit is active from creation through the prophets, the life of Jesus, and the life of the Church. He helps believers understand the faith, turn toward God, pray, grow in holiness, and build up the community.",
+        "Confirmation has a particular relationship to Pentecost. It deepens baptismal grace with a special gift of the Spirit for witness. We do not manufacture this gift, but can welcome it through prayer, obedience and love."
+      ],
+      "keyPoints": [
+        "Pentecost is an outpouring of the Holy Spirit.",
+        "The Spirit leads us to Christ.",
+        "Confirmation strengthens us for witness."
+      ],
+      "reflection": "When have I needed courage or wisdom beyond my own resources?",
+      "practice": "Pray Come, Holy Spirit before a difficult conversation or decision.",
+      "questions": [
+        {
+          "id": "spirit-1",
+          "question": "What event especially illuminates Confirmation?",
+          "choices": [
+            "The building of the Temple",
+            "The Exodus alone",
+            "The wedding at Cana",
+            "Pentecost"
+          ],
+          "correct": 3,
+          "explanation": "The apostles received the Spirit and were empowered for mission at Pentecost."
+        },
+        {
+          "id": "spirit-2",
+          "question": "What is a work of the Holy Spirit?",
+          "choices": [
+            "Leading us to Christ and enabling holiness",
+            "Eliminating our freedom",
+            "Replacing the Father",
+            "Making prayer unnecessary"
+          ],
+          "correct": 0,
+          "explanation": "The Spirit enables faith, prayer, conversion and holiness."
+        },
+        {
+          "id": "spirit-3",
+          "question": "Does Confirmation imply that the Spirit was absent before it?",
+          "choices": [
+            "Always",
+            "No; the Spirit already works in baptismal life",
+            "Only in adults",
+            "Only in children"
+          ],
+          "correct": 1,
+          "explanation": "Confirmation strengthens the gift of the Spirit and deepens baptismal grace."
+        }
+      ]
+    },
+    {
+      "id": "gifts",
+      "title": "The seven gifts of the Spirit",
+      "subtitle": "Learning to follow God's prompting",
+      "section": "Confirmation",
+      "minutes": 12,
+      "scripture": "Isaiah 11:1–3 · Romans 8:14–17",
+      "ccc": "CCC 1830–1831",
+      "paragraphs": [
+        "The seven gifts of the Holy Spirit help us respond to divine inspiration. Wisdom helps us value life in light of God. Understanding deepens our grasp of revealed truth. Counsel (right judgment) helps us discern the good choice.",
+        "Fortitude (courage) strengthens us to persevere in what is right. Knowledge helps us see created things and ourselves in relation to God. Piety (reverence) nurtures filial love and worship. Fear of the Lord is loving awe before God's majesty and a desire not to offend him; it is not terror of a cruel God.",
+        "These gifts are not personality types and are not restricted to one gift per person. They work with virtues and grace to shape our whole life."
+      ],
+      "keyPoints": [
+        "Wisdom, understanding, counsel and fortitude.",
+        "Knowledge, piety and fear of the Lord.",
+        "The gifts help us respond to God."
+      ],
+      "reflection": "Which gift do I especially desire to receive and practice more fully?",
+      "practice": "Choose one gift and ask the Holy Spirit for help applying it in a specific decision.",
+      "questions": [
+        {
+          "id": "gifts-1",
+          "question": "Which gift helps you persevere in good despite difficulty?",
+          "choices": [
+            "Knowledge",
+            "Fortitude",
+            "Wisdom",
+            "Piety"
+          ],
+          "correct": 1,
+          "explanation": "Fortitude gives courage and strength to endure."
+        },
+        {
+          "id": "gifts-2",
+          "question": "What does fear of the Lord mean here?",
+          "choices": [
+            "Panic",
+            "Avoiding God",
+            "Reverent awe and love of God",
+            "Fear of people"
+          ],
+          "correct": 2,
+          "explanation": "Holy fear is loving reverence rather than terror."
+        },
+        {
+          "id": "gifts-3",
+          "question": "Which is another name for counsel?",
+          "choices": [
+            "Right judgment",
+            "Self-control",
+            "Gentleness",
+            "Charity"
+          ],
+          "correct": 0,
+          "explanation": "Counsel helps a person discern wise and morally good action."
+        }
+      ]
+    },
+    {
+      "id": "fruits",
+      "title": "The fruits of the Spirit",
+      "subtitle": "Recognizing growth in holiness",
+      "section": "Confirmation",
+      "minutes": 8,
+      "scripture": "Galatians 5:16–26",
+      "ccc": "CCC 1832",
+      "paragraphs": [
+        "The fruits of the Spirit are qualities that the Spirit brings forth in a life open to grace. Catholic tradition names twelve: charity, joy, peace, patience, kindness, goodness, generosity, gentleness, faithfulness, modesty, self-control, and chastity.",
+        "Unlike a passing mood, spiritual fruit can grow even in hardship. Patience may mean restraining an impatient response. Gentleness may mean correcting someone with kindness. Faithfulness may mean keeping a commitment when it costs something.",
+        "Growth is often gradual. When you fail, return to prayer and mercy. Look for signs of charity, not for proof that you are superior to others."
+      ],
+      "keyPoints": [
+        "Gifts dispose us to follow the Spirit; fruits are effects of life in the Spirit.",
+        "Charity is love of God and neighbor.",
+        "Growth takes practice, grace and patience."
+      ],
+      "reflection": "Which fruit do I see growing, and which needs attention?",
+      "practice": "Practice one concrete act of patience or kindness today.",
+      "questions": [
+        {
+          "id": "fruits-1",
+          "question": "Which is a fruit of the Holy Spirit?",
+          "choices": [
+            "Popularity",
+            "Wealth",
+            "Competition",
+            "Patience"
+          ],
+          "correct": 3,
+          "explanation": "Patience is listed among the twelve fruits."
+        },
+        {
+          "id": "fruits-2",
+          "question": "How many fruits does Catholic tradition list?",
+          "choices": [
+            "Seven",
+            "Twelve",
+            "Three",
+            "Ten"
+          ],
+          "correct": 1,
+          "explanation": "The Catechism lists twelve fruits."
+        },
+        {
+          "id": "fruits-3",
+          "question": "How should spiritual growth be understood?",
+          "choices": [
+            "As gradual cooperation with grace",
+            "As instant perfection",
+            "As superiority to others",
+            "As a mood test"
+          ],
+          "correct": 0,
+          "explanation": "Grace helps us grow over time in charity and other fruits."
+        }
+      ]
+    },
+    {
+      "id": "rite",
+      "title": "The sacrament of Confirmation",
+      "subtitle": "The signs, the seal and the celebration",
+      "section": "Confirmation",
+      "minutes": 12,
+      "scripture": "Acts 8:14–17 · 2 Corinthians 1:21–22",
+      "ccc": "CCC 1293–1305, 1312–1314; Canons 879–896",
+      "paragraphs": [
+        "In the Latin Church, Confirmation is normally conferred by a bishop; a priest may also confer it when authorized by law or competent authority. The sacrament strengthens the Christian's bond with Christ and the Church, and it cannot be received a second time.",
+        "The celebration ordinarily includes renewal of baptismal promises, prayer asking for the Holy Spirit, and anointing the forehead with sacred chrism with the prescribed sacramental words. Chrism is perfumed oil consecrated by a bishop. The anointing signifies a lasting spiritual seal.",
+        "Your parish will explain the local details: where to stand, how sponsors participate, whether a saint name is used, what to wear, and rehearsal. The ceremony is not an exam to pass. Prepare to receive the sacrament prayerfully and freely."
+      ],
+      "keyPoints": [
+        "Confirmation is received only once.",
+        "The bishop is the ordinary minister in the Latin Church.",
+        "Chrism and the sacramental words express the seal of the Spirit."
+      ],
+      "reflection": "What does being sealed for Christ mean in my work and relationships?",
+      "practice": "Ask your parish to explain the gestures and responses used at your celebration.",
+      "questions": [
+        {
+          "id": "rite-1",
+          "question": "What is sacred chrism?",
+          "choices": [
+            "Ordinary drinking water",
+            "Consecrated fragrant oil",
+            "Incense",
+            "A candle"
+          ],
+          "correct": 1,
+          "explanation": "Anointing with sacred chrism is central to the sacramental sign."
+        },
+        {
+          "id": "rite-2",
+          "question": "Can Confirmation be received again?",
+          "choices": [
+            "Every Easter",
+            "Only when moving parishes",
+            "No",
+            "Every ten years"
+          ],
+          "correct": 2,
+          "explanation": "It imparts a permanent character."
+        },
+        {
+          "id": "rite-3",
+          "question": "Who is the ordinary minister in the Latin Church?",
+          "choices": [
+            "The sponsor",
+            "Any layperson",
+            "A deacon",
+            "A bishop"
+          ],
+          "correct": 3,
+          "explanation": "A priest may also confirm when he has the requisite faculty."
+        }
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Living the moral life",
+      "subtitle": "Conscience, commandments and beatitudes",
+      "section": "Discipleship",
+      "minutes": 12,
+      "scripture": "Matthew 5:1–12 · Matthew 22:34–40",
+      "ccc": "CCC 1691–2051, 2052–2557",
+      "paragraphs": [
+        "Catholic moral life is a response to grace. Jesus summarizes the law in love of God and neighbor. The Ten Commandments set out fundamental obligations; the Beatitudes reveal the way of life Jesus calls blessed.",
+        "Conscience is a judgment of reason about the moral quality of an act. It needs ongoing formation through Scripture, Church teaching, prayer, sound counsel and honest reflection. Sincere feelings alone do not settle every moral question.",
+        "Faith, hope and charity are theological virtues. Prudence, justice, fortitude and temperance are cardinal virtues. Together with God's grace, virtues help us make good choices consistently in family life, work, relationships and public life."
+      ],
+      "keyPoints": [
+        "The greatest commandments are love of God and neighbor.",
+        "Conscience needs formation.",
+        "Theological and cardinal virtues support faithful choices."
+      ],
+      "reflection": "Where do the demands of adult life make faithful decisions difficult?",
+      "practice": "Identify one work or home decision to consider through prayer and well-formed conscience.",
+      "questions": [
+        {
+          "id": "moral-1",
+          "question": "Which are the three theological virtues?",
+          "choices": [
+            "Prudence, justice, temperance",
+            "Faith, hope, charity",
+            "Wisdom, knowledge, piety",
+            "Joy, peace, patience"
+          ],
+          "correct": 1,
+          "explanation": "The theological virtues orient us directly toward God."
+        },
+        {
+          "id": "moral-2",
+          "question": "How should conscience be formed?",
+          "choices": [
+            "By whatever feels easiest",
+            "Only by popular opinion",
+            "Through prayer, truth, reason and sound teaching",
+            "By ignoring questions"
+          ],
+          "correct": 2,
+          "explanation": "Conscience is a judgment of reason and needs formation."
+        },
+        {
+          "id": "moral-3",
+          "question": "Which is a cardinal virtue?",
+          "choices": [
+            "Fortitude",
+            "Baptism",
+            "Hope",
+            "Chrism"
+          ],
+          "correct": 0,
+          "explanation": "Fortitude is one of the four cardinal virtues."
+        }
+      ]
+    },
+    {
+      "id": "prayer",
+      "title": "Prayer and Catholic devotion",
+      "subtitle": "A relationship that grows",
+      "section": "Discipleship",
+      "minutes": 10,
+      "scripture": "Matthew 6:5–15 · Luke 11:1–13",
+      "ccc": "CCC 2558–2865",
+      "paragraphs": [
+        "Prayer is a living relationship with God. Catholics pray in adoration, petition, intercession, thanksgiving and praise. Prayer can be vocal, meditative or contemplative. A small, sustainable daily rhythm is more useful than a plan you cannot keep.",
+        "The Lord's Prayer teaches us to honor the Father, seek his kingdom, ask for our needs, forgive others and seek protection from evil. The Rosary is a Christ-centered meditation with Mary on the mysteries of Jesus' life. Catholics honor Mary and the saints and ask for their intercession; worship belongs to God alone.",
+        "Dryness, distraction and questions can occur in prayer. Return gently to God. The Psalms, the Mass, silence, the Scriptures and traditional prayers offer ways to pray in changing seasons of life."
+      ],
+      "keyPoints": [
+        "Prayer is relationship, not a performance.",
+        "Worship is due to God alone; saints intercede.",
+        "Build a sustainable daily rhythm."
+      ],
+      "reflection": "What kind of prayer fits my present life, responsibilities and needs?",
+      "practice": "Choose an actual time and place for a short daily prayer routine.",
+      "questions": [
+        {
+          "id": "prayer-1",
+          "question": "To whom is worship owed?",
+          "choices": [
+            "Mary",
+            "The saints",
+            "Angels",
+            "God alone"
+          ],
+          "correct": 3,
+          "explanation": "Catholics venerate saints and ask their prayers, but adore God alone."
+        },
+        {
+          "id": "prayer-2",
+          "question": "What is the focus of the Rosary mysteries?",
+          "choices": [
+            "Political history",
+            "The life and saving work of Christ, with Mary",
+            "Personal fortune",
+            "Rules of etiquette"
+          ],
+          "correct": 1,
+          "explanation": "The mysteries invite meditation on Christ with Mary."
+        },
+        {
+          "id": "prayer-3",
+          "question": "Which is a good response to distraction in prayer?",
+          "choices": [
+            "Return gently to God",
+            "Stop praying forever",
+            "Assume you have failed",
+            "Only pray when inspired"
+          ],
+          "correct": 0,
+          "explanation": "Prayer grows through patient, faithful return."
+        }
+      ]
+    },
+    {
+      "id": "saints",
+      "title": "Saints and sponsors",
+      "subtitle": "Companions on the way",
+      "section": "Discipleship",
+      "minutes": 10,
+      "scripture": "Hebrews 12:1–2 · Philippians 3:17",
+      "ccc": "CCC 956–957, 1311; Canons 874, 892–893",
+      "paragraphs": [
+        "Saints are witnesses to the work of God's grace. They are examples and intercessors, not competitors with Christ. Consider a saint whose life encourages you to love God and neighbor. A Confirmation name is customary in some places, but not a universal requirement; ask your parish.",
+        "A sponsor helps you live as a witness of Christ. Ordinarily a Latin Church sponsor is a Catholic at least sixteen years old (subject to permitted exceptions), confirmed and having received the Eucharist, living the faith appropriately, free from applicable canonical penalties, and not your parent. A baptismal godparent is a fitting choice if eligible.",
+        "Discuss expectations with your sponsor: prayer, conversation, parish involvement, preparation meetings and continued support after Confirmation. Your parish confirms eligibility and any necessary forms."
+      ],
+      "keyPoints": [
+        "Saints model holiness in many different vocations.",
+        "A sponsor accompanies your ongoing Christian life.",
+        "Parish practices for names and sponsors can differ."
+      ],
+      "reflection": "Who helps me grow honestly in faith, and what saint's life inspires me?",
+      "practice": "Use the Saints tab to find two candidates, then speak with a potential sponsor.",
+      "questions": [
+        {
+          "id": "saints-1",
+          "question": "What is the role of a sponsor?",
+          "choices": [
+            "To guarantee a perfect quiz score",
+            "To accompany and encourage Christian witness",
+            "To replace the priest",
+            "To perform the anointing"
+          ],
+          "correct": 1,
+          "explanation": "Sponsors help the confirmed person continue to live the Christian life."
+        },
+        {
+          "id": "saints-2",
+          "question": "Is taking a new saint name universally required?",
+          "choices": [
+            "Yes, in every Catholic rite",
+            "Yes, only for adults",
+            "No; practices vary by place",
+            "Only if your sponsor asks"
+          ],
+          "correct": 2,
+          "explanation": "It is a local custom in some places; check with your parish."
+        },
+        {
+          "id": "saints-3",
+          "question": "Who generally cannot be the sponsor under Latin Church law?",
+          "choices": [
+            "A qualified godparent",
+            "A qualified adult friend",
+            "A qualified relative who is not a parent",
+            "Your parent"
+          ],
+          "correct": 3,
+          "explanation": "The ordinary sponsor conditions exclude the candidate's father or mother."
+        }
+      ]
+    },
+    {
+      "id": "mission",
+      "title": "Sent into the world",
+      "subtitle": "Faith after Confirmation",
+      "section": "Discipleship",
+      "minutes": 9,
+      "scripture": "Matthew 28:16–20 · James 2:14–18",
+      "ccc": "CCC 897–913, 1303, 1814–1829, 2447",
+      "paragraphs": [
+        "The grace of Confirmation is for life. As an adult disciple, you are called to witness to Christ with humility and courage in ordinary responsibilities. Your workplace, friendships, marriage or family life, care for others and participation in society are places to practice the Gospel.",
+        "The works of mercy offer concrete directions: care for bodily needs, listen to and teach others, forgive, comfort, and pray for the living and dead. Catholic social teaching emphasizes human dignity, solidarity, the common good and concern for people in need.",
+        "Develop a rule of life you can keep: Sunday Mass, regular prayer and Reconciliation, Scripture, friendship with other Catholics, generosity and continuing formation. If you struggle or drift, begin again. The sacrament marks you; discipleship continues."
+      ],
+      "keyPoints": [
+        "Confirmation sends us to live and share the Gospel.",
+        "Works of mercy make charity concrete.",
+        "Formation continues throughout life."
+      ],
+      "reflection": "What will change in my daily life after Confirmation?",
+      "practice": "Write a realistic personal plan for the first three months after Confirmation.",
+      "questions": [
+        {
+          "id": "mission-1",
+          "question": "When does the call to discipleship end?",
+          "choices": [
+            "At Confirmation",
+            "At retirement",
+            "It continues throughout life",
+            "After the final quiz"
+          ],
+          "correct": 2,
+          "explanation": "Confirmation strengthens a lifelong mission, rather than concluding formation."
+        },
+        {
+          "id": "mission-2",
+          "question": "Which action expresses a work of mercy?",
+          "choices": [
+            "Comforting someone who is suffering",
+            "Avoiding all people in need",
+            "Seeking attention for charity",
+            "Measuring another's worth by income"
+          ],
+          "correct": 0,
+          "explanation": "Comforting the sorrowful is a spiritual work of mercy."
+        },
+        {
+          "id": "mission-3",
+          "question": "A sustainable rule of life might include:",
+          "choices": [
+            "Only a single yearly celebration",
+            "No worship outside holidays",
+            "A perfect record with no room to begin again",
+            "Mass, prayer, mercy and ongoing formation"
+          ],
+          "correct": 3,
+          "explanation": "These practices can support continued Christian growth."
+        }
+      ]
+    }
+  ],
+  "prayers": [
+    {
+      "id": "cross",
+      "title": "Sign of the Cross",
+      "category": "Essentials",
+      "text": "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+      "note": ""
+    },
+    {
+      "id": "father",
+      "title": "Our Father",
+      "category": "Essentials",
+      "text": "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.",
+      "note": ""
+    },
+    {
+      "id": "hail",
+      "title": "Hail Mary",
+      "category": "Essentials",
+      "text": "Hail Mary, full of grace, the Lord is with thee. Blessed art thou amongst women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+      "note": ""
+    },
+    {
+      "id": "glory",
+      "title": "Glory Be",
+      "category": "Essentials",
+      "text": "Glory be to the Father, and to the Son, and to the Holy Ghost. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+      "note": "This is a traditional wording; Holy Spirit is another familiar rendering."
+    },
+    {
+      "id": "apostles",
+      "title": "Apostles’ Creed",
+      "category": "Essentials",
+      "text": "I believe in God, the Father almighty, Creator of heaven and earth; and in Jesus Christ, his only Son, our Lord: who was conceived by the Holy Ghost, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, dead, and buried. He descended into hell; the third day he rose again from the dead; he ascended into heaven, and sitteth at the right hand of God the Father almighty; from thence he shall come to judge the living and the dead. I believe in the Holy Ghost, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and the life everlasting. Amen.",
+      "note": "Traditional English wording. Ask your parish for the wording used in its liturgy."
+    },
+    {
+      "id": "creed",
+      "title": "The Nicene Creed — study guide",
+      "category": "Essentials",
+      "text": "The Creed professes one God: the Father, creator of all; Jesus Christ, the eternal Son who became human for our salvation, was crucified, rose, ascended and will return; and the Holy Spirit, who is Lord and giver of life. It professes the one, holy, catholic and apostolic Church, one baptism for forgiveness, resurrection and the life to come.",
+      "note": "This is an original study summary, not the official liturgical text. Use your parish's approved Missal for recitation."
+    },
+    {
+      "id": "spirit",
+      "title": "Come, Holy Spirit",
+      "category": "Confirmation",
+      "text": "Come, Holy Ghost, fill the hearts of thy faithful and kindle in them the fire of thy love. Send forth thy Spirit and they shall be created. And thou shalt renew the face of the earth.\n\nLet us pray. O God, who didst instruct the hearts of the faithful by the light of the Holy Ghost, grant us by the same Spirit to be truly wise and ever to rejoice in his consolation. Through Christ our Lord. Amen.",
+      "note": ""
+    },
+    {
+      "id": "confirmation",
+      "title": "Prayer before Confirmation",
+      "category": "Confirmation",
+      "text": "Holy Spirit, prepare my heart to receive your gifts. Draw me nearer to Jesus, strengthen my faith, and teach me to love with courage and humility. Help me to listen, to serve, and to live as a faithful member of your Church. Give my sponsor, parish and family grace to accompany me. Amen.",
+      "note": "Original devotional prayer."
+    },
+    {
+      "id": "contrition",
+      "title": "Act of Contrition",
+      "category": "Reconciliation",
+      "text": "O my God, I am heartily sorry for having offended thee, and I detest all my sins because I dread the loss of heaven and the pains of hell, but most of all because they offend thee, my God, who art all good and deserving of all my love. I firmly resolve, with the help of thy grace, to confess my sins, to do penance, and to amend my life. Amen.",
+      "note": "A traditional form; the priest can guide you if you forget it."
+    },
+    {
+      "id": "mercy",
+      "title": "Prayer for mercy",
+      "category": "Reconciliation",
+      "text": "Jesus, I come before you with the truth of my life. Receive my sorrow for my sins, help me repair the harm I have caused, and give me courage to begin again in your grace. Amen.",
+      "note": "Original devotional prayer."
+    },
+    {
+      "id": "morning",
+      "title": "Morning Offering",
+      "category": "Daily life",
+      "text": "Lord Jesus, I offer you this day: my prayer, work, responsibilities, joys and struggles. Let all I do be shaped by love of God and neighbor. Help me recognize your presence in the people I meet. Amen.",
+      "note": "Original devotional prayer."
+    },
+    {
+      "id": "evening",
+      "title": "Evening examen",
+      "category": "Daily life",
+      "text": "Father, thank you for the gifts of this day. Show me where I received your grace and where I turned away. Forgive me, guide me tomorrow, and grant rest to those in need. Amen.",
+      "note": "Original devotional prayer. Pause to review your day with gratitude and honesty."
+    },
+    {
+      "id": "meals",
+      "title": "Grace before meals",
+      "category": "Daily life",
+      "text": "Bless us, O Lord, and these thy gifts, which we are about to receive from thy bounty, through Christ our Lord. Amen.",
+      "note": ""
+    },
+    {
+      "id": "angel",
+      "title": "Guardian Angel Prayer",
+      "category": "Daily life",
+      "text": "Angel of God, my guardian dear, to whom God's love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen.",
+      "note": ""
+    },
+    {
+      "id": "queen",
+      "title": "Hail, Holy Queen",
+      "category": "Marian",
+      "text": "Hail, holy Queen, Mother of mercy, our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.",
+      "note": ""
+    },
+    {
+      "id": "memorare",
+      "title": "Memorare",
+      "category": "Marian",
+      "text": "Remember, O most gracious Virgin Mary, that never was it known that any one who fled to thy protection, implored thy help, or sought thy intercession was left unaided. Inspired with this confidence, I fly unto thee, O Virgin of virgins, my Mother. To thee do I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen.",
+      "note": ""
+    },
+    {
+      "id": "rosary",
+      "title": "How to pray the Rosary",
+      "category": "Marian",
+      "text": "1. Make the Sign of the Cross and pray the Apostles’ Creed.\n2. Pray one Our Father, three Hail Marys, and one Glory Be.\n3. Announce a mystery. Pray one Our Father, ten Hail Marys while meditating on the mystery, and one Glory Be.\n4. Repeat for all five mysteries. A Fatima prayer after each decade is customary in many communities.\n5. Conclude with the Hail, Holy Queen, a closing prayer, and the Sign of the Cross.\n\nJoyful (Monday, Saturday): Annunciation, Visitation, Nativity, Presentation, Finding in the Temple.\n\nLuminous (Thursday): Baptism of Jesus, Wedding at Cana, Proclamation of the Kingdom, Transfiguration, Institution of the Eucharist.\n\nSorrowful (Tuesday, Friday): Agony in the Garden, Scourging, Crowning with Thorns, Carrying of the Cross, Crucifixion.\n\nGlorious (Wednesday, Sunday): Resurrection, Ascension, Descent of the Holy Spirit, Assumption, Coronation of Mary.",
+      "note": "These are common mystery-day assignments. The liturgical season and local devotion can affect the choice."
+    },
+    {
+      "id": "examen",
+      "title": "Examination of conscience",
+      "category": "Reconciliation",
+      "text": "Begin by asking God for light and mercy. Consider these prompts without trying to force certainty about every memory.\n\nLove of God: Have I made room for prayer and worship? Have I treated God's name and sacred things reverently? Have I neglected Sunday Mass without a serious reason?\n\nLove of neighbor: Have I acted with honesty and justice? Have I harmed another person through words, neglect, cruelty or dishonesty? Have I honored commitments and family responsibilities?\n\nIntegrity: Have I respected my own dignity and the dignity of others? Have I practiced chastity, self-control and generosity? Have I used possessions and technology responsibly?\n\nRepair: Where can I apologize, make restitution, forgive, or seek help? Bring serious sins honestly to confession and ask the priest for guidance when uncertain.",
+      "note": "For private reflection; this is not a substitute for pastoral guidance."
+    },
+    {
+      "id": "steps",
+      "title": "How to go to confession",
+      "category": "Reconciliation",
+      "text": "Before: Pray, examine your conscience, and ask God for contrition.\n\nDuring: Greet the priest and make the Sign of the Cross. You can say how long it has been since your last confession. Confess your sins honestly, including mortal sins by kind and number as far as you remember. Listen to the priest. Accept the penance, express contrition, and receive absolution.\n\nAfter: Complete your penance and give thanks to God. Take realistic steps to repair any harm and avoid occasions of sin.",
+      "note": "If you are making your first confession, tell the priest. He can guide you through the rite."
+    }
+  ],
+  "saints": [
+    {
+      "id": "joseph",
+      "name": "St. Joseph",
+      "feast": "March 19",
+      "focus": "Family · Work · Trust",
+      "summary": "The husband of Mary and guardian of Jesus teaches fidelity in ordinary responsibilities, quiet courage and trust in God.",
+      "reflection": "How can I serve those entrusted to me without needing recognition?"
+    },
+    {
+      "id": "peter",
+      "name": "St. Peter",
+      "feast": "June 29",
+      "focus": "Leadership · Mercy",
+      "summary": "An apostle who denied Jesus and was restored by him, Peter became a witness and shepherd of the early Church.",
+      "reflection": "How can I begin again after failure?"
+    },
+    {
+      "id": "paul",
+      "name": "St. Paul",
+      "feast": "June 29",
+      "focus": "Conversion · Mission",
+      "summary": "A former persecutor of Christians who encountered Christ and became a missionary, Paul shows that grace can redirect an entire life.",
+      "reflection": "What direction is Christ inviting my life to take?"
+    },
+    {
+      "id": "augustine",
+      "name": "St. Augustine of Hippo",
+      "feast": "August 28",
+      "focus": "Conversion · Truth",
+      "summary": "After years of searching, Augustine embraced Christianity and became a bishop and teacher of the Church.",
+      "reflection": "What am I seeking, and how can my search lead me toward God?"
+    },
+    {
+      "id": "monica",
+      "name": "St. Monica",
+      "feast": "August 27",
+      "focus": "Family · Perseverance",
+      "summary": "Monica prayed faithfully through family struggles and for the conversion of her son Augustine.",
+      "reflection": "How can I pray faithfully for someone I love without trying to control them?"
+    },
+    {
+      "id": "francis",
+      "name": "St. Francis of Assisi",
+      "feast": "October 4",
+      "focus": "Simplicity · Peace",
+      "summary": "Francis embraced poverty, reverence for creation and service to others as a way to follow Jesus.",
+      "reflection": "What possessions or habits could I simplify to make room for charity?"
+    },
+    {
+      "id": "clare",
+      "name": "St. Clare of Assisi",
+      "feast": "August 11",
+      "focus": "Prayer · Trust",
+      "summary": "Clare founded a religious community devoted to prayer, simplicity and radical trust in God.",
+      "reflection": "Where do I need to trust God with less attachment to control?"
+    },
+    {
+      "id": "thomas",
+      "name": "St. Thomas Aquinas",
+      "feast": "January 28",
+      "focus": "Study · Reason",
+      "summary": "A Dominican priest and theologian, Thomas brought careful reasoning and prayer together in the service of Christian truth.",
+      "reflection": "How can learning become a form of love for God?"
+    },
+    {
+      "id": "therese",
+      "name": "St. Thérèse of Lisieux",
+      "feast": "October 1",
+      "focus": "Ordinary life · Love",
+      "summary": "Thérèse's Little Way shows how trust in God and small acts of love can shape a holy life.",
+      "reflection": "Which small act of care can I offer to God today?"
+    },
+    {
+      "id": "ignatius",
+      "name": "St. Ignatius of Loyola",
+      "feast": "July 31",
+      "focus": "Discernment · Decision",
+      "summary": "Ignatius founded the Society of Jesus and helped believers discern God's invitations amid ordinary choices.",
+      "reflection": "What interior movements draw me toward love, faith and service?"
+    },
+    {
+      "id": "teresa",
+      "name": "St. Teresa of Ávila",
+      "feast": "October 15",
+      "focus": "Prayer · Courage",
+      "summary": "A Carmelite reformer and Doctor of the Church, Teresa taught perseverance in prayer and friendship with God.",
+      "reflection": "How might I make quiet space to grow in friendship with God?"
+    },
+    {
+      "id": "benedict",
+      "name": "St. Benedict of Nursia",
+      "feast": "July 11",
+      "focus": "Rhythm · Stability",
+      "summary": "Benedict's monastic rule emphasized prayer, work, moderation and community life.",
+      "reflection": "What daily rhythm would help me become more faithful?"
+    },
+    {
+      "id": "matthew",
+      "name": "St. Matthew",
+      "feast": "September 21",
+      "focus": "Vocation · Mercy",
+      "summary": "Jesus called Matthew from his work as a tax collector to become a disciple.",
+      "reflection": "Where might following Jesus require me to change my priorities?"
+    },
+    {
+      "id": "michael",
+      "name": "St. Michael the Archangel",
+      "feast": "September 29",
+      "focus": "Courage · Protection",
+      "summary": "The archangel Michael is honored as a defender against evil, reminding Christians to rely on God's power.",
+      "reflection": "Where do I need courage to resist temptation and stand for good?"
+    },
+    {
+      "id": "cecilia",
+      "name": "St. Cecilia",
+      "feast": "November 22",
+      "focus": "Music · Worship",
+      "summary": "Cecilia is traditionally honored as a Roman martyr and patron of music.",
+      "reflection": "How can the arts help me turn my heart toward God?"
+    },
+    {
+      "id": "maximilian",
+      "name": "St. Maximilian Kolbe",
+      "feast": "August 14",
+      "focus": "Sacrifice · Charity",
+      "summary": "A Franciscan priest and martyr, Kolbe offered his life for another prisoner at Auschwitz.",
+      "reflection": "What smaller, concrete sacrifices can I make out of love?"
+    },
+    {
+      "id": "joan",
+      "name": "St. Joan of Arc",
+      "feast": "May 30",
+      "focus": "Courage · Fidelity",
+      "summary": "Joan is remembered for extraordinary courage and fidelity amid conflict and suffering.",
+      "reflection": "How can I be brave without confusing courage with pride?"
+    },
+    {
+      "id": "johnpaul",
+      "name": "St. John Paul II",
+      "feast": "October 22",
+      "focus": "Hope · Witness",
+      "summary": "A pope who called Christians to holiness and emphasized human dignity, he witnessed to Christ amid suffering and global change.",
+      "reflection": "How can I live hope in the face of uncertainty?"
+    },
+    {
+      "id": "pier",
+      "name": "St. Pier Giorgio Frassati",
+      "feast": "July 4",
+      "focus": "Friendship · Service",
+      "summary": "A young lay Catholic known for friendship, prayer, mountain climbing and generosity toward people in poverty.",
+      "reflection": "How can recreation, friendship and service become part of my faith?"
+    },
+    {
+      "id": "carlo",
+      "name": "St. Carlo Acutis",
+      "feast": "October 12",
+      "focus": "Technology · Eucharist",
+      "summary": "A young lay Catholic known for devotion to the Eucharist and using technology to share his faith.",
+      "reflection": "How can I use technology thoughtfully in service of others and the Gospel?"
+    },
+    {
+      "id": "elizabeth",
+      "name": "St. Elizabeth Ann Seton",
+      "feast": "January 4",
+      "focus": "Family · Education",
+      "summary": "A wife, mother, convert, and founder of a religious community, Elizabeth served through education and care for others.",
+      "reflection": "How can my changing circumstances become an opportunity to serve?"
+    },
+    {
+      "id": "gianna",
+      "name": "St. Gianna Beretta Molla",
+      "feast": "April 28",
+      "focus": "Family · Professional life",
+      "summary": "A physician, wife and mother, Gianna sought holiness in the responsibilities of family and work.",
+      "reflection": "How can I practice charity and integrity in my own vocation?"
+    }
+  ],
+  "gifts": [
+    {
+      "id": "1",
+      "title": "Wisdom",
+      "detail": "See life from God's perspective."
+    },
+    {
+      "id": "2",
+      "title": "Understanding",
+      "detail": "Grasp more deeply what God has revealed."
+    },
+    {
+      "id": "3",
+      "title": "Counsel",
+      "detail": "Discern what is right in concrete decisions."
+    },
+    {
+      "id": "4",
+      "title": "Fortitude",
+      "detail": "Persevere courageously in what is good."
+    },
+    {
+      "id": "5",
+      "title": "Knowledge",
+      "detail": "See ourselves and creation in relation to God."
+    },
+    {
+      "id": "6",
+      "title": "Piety",
+      "detail": "Grow in filial love, reverence and worship."
+    },
+    {
+      "id": "7",
+      "title": "Fear of the Lord",
+      "detail": "Live in loving awe before God and resist offending him."
+    }
+  ],
+  "fruits": [
+    {
+      "id": "1",
+      "title": "Charity",
+      "detail": "Love God and neighbor."
+    },
+    {
+      "id": "2",
+      "title": "Joy",
+      "detail": "Rejoice in God's goodness."
+    },
+    {
+      "id": "3",
+      "title": "Peace",
+      "detail": "Live reconciled with God and others."
+    },
+    {
+      "id": "4",
+      "title": "Patience",
+      "detail": "Endure difficulties without bitterness."
+    },
+    {
+      "id": "5",
+      "title": "Kindness",
+      "detail": "Respond to others thoughtfully."
+    },
+    {
+      "id": "6",
+      "title": "Goodness",
+      "detail": "Choose what is right and generous."
+    },
+    {
+      "id": "7",
+      "title": "Generosity",
+      "detail": "Give of yourself freely."
+    },
+    {
+      "id": "8",
+      "title": "Gentleness",
+      "detail": "Use strength with tenderness."
+    },
+    {
+      "id": "9",
+      "title": "Faithfulness",
+      "detail": "Remain true to commitments and faith."
+    },
+    {
+      "id": "10",
+      "title": "Modesty",
+      "detail": "Act with dignity and humility."
+    },
+    {
+      "id": "11",
+      "title": "Self-control",
+      "detail": "Order desires and actions toward the good."
+    },
+    {
+      "id": "12",
+      "title": "Chastity",
+      "detail": "Integrate sexuality with the dignity of the person and vocation."
+    }
+  ],
+  "commandments": [
+    {
+      "id": "1",
+      "title": "1",
+      "detail": "Worship God alone."
+    },
+    {
+      "id": "2",
+      "title": "2",
+      "detail": "Honor God's name."
+    },
+    {
+      "id": "3",
+      "title": "3",
+      "detail": "Keep the Lord's day holy."
+    },
+    {
+      "id": "4",
+      "title": "4",
+      "detail": "Honor your father and mother."
+    },
+    {
+      "id": "5",
+      "title": "5",
+      "detail": "Respect and protect human life."
+    },
+    {
+      "id": "6",
+      "title": "6",
+      "detail": "Be faithful and live chastely."
+    },
+    {
+      "id": "7",
+      "title": "7",
+      "detail": "Respect others' property."
+    },
+    {
+      "id": "8",
+      "title": "8",
+      "detail": "Speak and act truthfully."
+    },
+    {
+      "id": "9",
+      "title": "9",
+      "detail": "Respect marital fidelity in your thoughts and desires."
+    },
+    {
+      "id": "10",
+      "title": "10",
+      "detail": "Avoid coveting what belongs to others."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "contact",
+      "title": "Contact my parish",
+      "detail": "Ask for the adult Confirmation or OCIA coordinator."
+    },
+    {
+      "id": "history",
+      "title": "Review my sacramental history",
+      "detail": "Request records and ask what your parish needs."
+    },
+    {
+      "id": "schedule",
+      "title": "Confirm formation schedule",
+      "detail": "Add your parish sessions, retreat or rehearsal as applicable."
+    },
+    {
+      "id": "sponsor",
+      "title": "Choose an eligible sponsor",
+      "detail": "Confirm requirements and any paperwork with the parish."
+    },
+    {
+      "id": "saint",
+      "title": "Discern a saint or name",
+      "detail": "Ask if your parish uses this custom."
+    },
+    {
+      "id": "mass",
+      "title": "Establish a Mass routine",
+      "detail": "Participate as your circumstances and Church guidance allow."
+    },
+    {
+      "id": "service",
+      "title": "Discuss service or ministry",
+      "detail": "Ask about any parish expectations and choose a meaningful act."
+    },
+    {
+      "id": "reconciliation",
+      "title": "Prepare for Reconciliation",
+      "detail": "Discuss timing and appropriate preparation with a priest."
+    },
+    {
+      "id": "rite",
+      "title": "Review the celebration",
+      "detail": "Learn your parish's instructions, responses and logistics."
+    },
+    {
+      "id": "followup",
+      "title": "Plan life after Confirmation",
+      "detail": "Identify prayer, Mass, formation and service habits."
+    }
+  ],
+  "sources": [
+    {
+      "id": "1",
+      "title": "Catechism of the Catholic Church",
+      "detail": "Primary reference for each lesson's numbered sections.",
+      "url": "https://www.vatican.va/archive/ENG0015/_INDEX.HTM"
+    },
+    {
+      "id": "2",
+      "title": "Confirmation — Catechism",
+      "detail": "Sacramental theology, signs, minister and preparation.",
+      "url": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/the_sacrament_of_confirmation.index.html"
+    },
+    {
+      "id": "3",
+      "title": "Gifts and fruits of the Holy Spirit",
+      "detail": "CCC 1830–1832.",
+      "url": "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_one/article_7/iii_the_gifts_and_fruits_of_the_holy_spirit.html"
+    },
+    {
+      "id": "4",
+      "title": "Code of Canon Law — Confirmation",
+      "detail": "Canons 879–896; sponsor requirements reference canon 874.",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html"
+    },
+    {
+      "id": "5",
+      "title": "Code of Canon Law — Baptism",
+      "detail": "Canon 874: sponsor eligibility.",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html"
+    },
+    {
+      "id": "6",
+      "title": "USCCB Christian Initiation of Adults",
+      "detail": "Understand OCIA and speak with your local parish.",
+      "url": "https://www.usccb.org/beliefs-and-teachings/who-we-teach/christian-initiation-of-adults"
+    },
+    {
+      "id": "7",
+      "title": "USCCB Bible",
+      "detail": "Read the Scripture references in each lesson.",
+      "url": "https://bible.usccb.org/bible"
+    }
+  ]
+}
