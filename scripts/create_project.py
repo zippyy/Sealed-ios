@@ -30,7 +30,7 @@ for group,kind,filter_ in [("sources","PBXSourcesBuildPhase","source"),("resourc
     files=[ids[p+":build"] for p,t,d in items if d==filter_]
     objects.append(obj(ref(group),f'isa = {kind}; buildActionMask = 2147483647; files = {ar(files)}; runOnlyForDeploymentPostprocessing = 0;'))
 objects.append(obj(ref("target"),f'isa = PBXNativeTarget; buildConfigurationList = {ref("targetConfig")}; buildPhases = {ar([ref("sources"),ref("frameworks"),ref("resources")])}; buildRules = (); dependencies = (); name = Sealed; productName = Sealed; productReference = {ref("product")}; productType = "com.apple.product-type.application";'))
-objects.append(obj(ref("project"),f'''isa = PBXProject; attributes = {{ BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {{ {ref('target')} = {{ CreatedOnToolsVersion = 16.0; }}; }}; }}; buildConfigurationList = {ref("projectConfig")}; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = {ref("mainGroup")}; productRefGroup = {ref("products")}; projectDirPath = ""; projectRoot = ""; targets = {ar([ref("target")])};'''))
+objects.append(obj(ref("project"),f'''isa = PBXProject; attributes = {{ BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700; TargetAttributes = {{ {ref('target')} = {{ CreatedOnToolsVersion = 27.0; }}; }}; }}; buildConfigurationList = {ref("projectConfig")}; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = {ref("mainGroup")}; productRefGroup = {ref("products")}; projectDirPath = ""; projectRoot = ""; targets = {ar([ref("target")])};'''))
 project_common={
     "ALWAYS_SEARCH_USER_PATHS":"NO",
     "CLANG_ENABLE_MODULES":"YES",
@@ -45,7 +45,7 @@ project_common={
 target_common={
     "ASSETCATALOG_COMPILER_APPICON_NAME":"AppIcon",
     "CODE_SIGN_STYLE":"Automatic",
-    "CURRENT_PROJECT_VERSION":"1",
+    "CURRENT_PROJECT_VERSION":"2",
     "GENERATE_INFOPLIST_FILE":"YES",
     "INFOPLIST_KEY_CFBundleDisplayName":"Sealed",
     "INFOPLIST_KEY_LSApplicationCategoryType":"public.app-category.education",
@@ -56,7 +56,7 @@ target_common={
     "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad":"UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
     "IPHONEOS_DEPLOYMENT_TARGET":"17.0",
     "LD_RUNPATH_SEARCH_PATHS":"$(inherited) @executable_path/Frameworks",
-    "MARKETING_VERSION":"1.0.0",
+    "MARKETING_VERSION":"1.1.0",
     "PRODUCT_BUNDLE_IDENTIFIER":"com.zippyy.sealed.confirmation",
     "PRODUCT_NAME":"$(TARGET_NAME)",
     "SUPPORTED_PLATFORMS":"iphoneos iphonesimulator",
@@ -79,7 +79,7 @@ scheme.mkdir(parents=True,exist_ok=True)
 target=ref("target")
 buildable=f'<BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{target}" BuildableName="Sealed.app" BlueprintName="Sealed" ReferencedContainer="container:Sealed.xcodeproj"/>'
 (scheme/"Sealed.xcscheme").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
-<Scheme LastUpgradeVersion="1600" version="1.7">
+<Scheme LastUpgradeVersion="2700" version="1.7">
   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
     <BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">{buildable}</BuildActionEntry></BuildActionEntries>
   </BuildAction>

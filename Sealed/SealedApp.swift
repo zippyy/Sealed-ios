@@ -27,6 +27,10 @@ enum Theme {
 struct MainView: View {
     @EnvironmentObject private var store: StudyStore
     @State private var tab: MainTab = .journey
+    @State private var learnSelection: LearnDestination?
+    @State private var learnColumn: NavigationSplitViewColumn = .sidebar
+    @State private var prayerSelection: PrayerDestination?
+    @State private var prayerColumn: NavigationSplitViewColumn = .sidebar
     enum MainTab: String {
         case journey, learn, prayer, saints, prepare
     }
@@ -36,15 +40,25 @@ struct MainView: View {
                 ContentUnavailableView("Study library unavailable", systemImage: "book.closed", description: Text(error))
             } else {
                 TabView(selection: $tab) {
-                    NavigationStack { JourneyView(tab: $tab) }
+                    NavigationStack {
+                        JourneyView(tab: $tab, onLearn: { destination in
+                            learnSelection = destination
+                            learnColumn = .detail
+                            tab = .learn
+                        }, onPrayer: { destination in
+                            prayerSelection = destination
+                            prayerColumn = .detail
+                            tab = .prayer
+                        })
+                    }
                         .tabItem { Label("Journey", systemImage: "house.fill") }.tag(MainTab.journey)
-                    NavigationStack { LearnView() }
+                    LearnView(selection: $learnSelection, preferredColumn: $learnColumn)
                         .tabItem { Label("Learn", systemImage: "book.fill") }.tag(MainTab.learn)
-                    NavigationStack { PrayerLibraryView() }
+                    PrayerLibraryView(selection: $prayerSelection, preferredColumn: $prayerColumn)
                         .tabItem { Label("Prayer", systemImage: "hands.sparkles.fill") }.tag(MainTab.prayer)
-                    NavigationStack { SaintsView() }
+                    SaintsView()
                         .tabItem { Label("Saints", systemImage: "person.crop.circle") }.tag(MainTab.saints)
-                    NavigationStack { PrepareView() }
+                    NavigationStack { PrepareView(onBrowseSaints: { tab = .saints }) }
                         .tabItem { Label("Prepare", systemImage: "checklist") }.tag(MainTab.prepare)
                 }
             }
@@ -55,21 +69,66 @@ struct MainView: View {
     }
 }
 
+/// Each screen responds to the live container size, not the device or main screen.
 struct Screen<Content: View>: View {
+    var maxWidth: CGFloat = 740
     @ViewBuilder var content: Content
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                content
+        GeometryReader { geometry in
+            let margin: CGFloat = geometry.size.width < 350 ? 12 : 20
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    content
+                }
+                .padding(.horizontal, margin)
+                .padding(.vertical, 16)
+                .frame(maxWidth: maxWidth)
+                .frame(maxWidth: .infinity, alignment: .center)
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 16)
-            .frame(maxWidth: 1050)
-            .frame(maxWidth: .infinity)
         }
         .background(Theme.paper.ignoresSafeArea())
     }
 }
+
+/// Two independent scrollable panes on larger displays. iOS 27's arrangement
+/// container automatically puts content on opposite sides of an active fold.
+/// The compact view keeps the same controls in a single natural scroll order.
+struct AdaptivePanels<Primary: View, Secondary: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ViewBuilder var primary: Primary
+    @ViewBuilder var secondary: Secondary
+
+    var body: some View {
+        GeometryReader { geometry in
+            // Minimum space for two readable content panes, not a device identifier.
+            if #available(iOS 27.0, *), shouldArrange(geometry) {
+                ArrangementView {
+                    Screen(maxWidth: 740) { primary }
+                        .splitArrangementLayoutRatio(0.5)
+                } secondary: {
+                    Screen(maxWidth: 740) { secondary }
+                }
+                .arrangementViewStyle(.split)
+                .background(Theme.paper)
+            } else {
+                Screen { primary; secondary }
+            }
+        }
+        .background(Theme.paper.ignoresSafeArea())
+    }
+
+    @available(iOS 27.0, *)
+    private func shouldArrange(_ geometry: GeometryProxy) -> Bool {
+        // A partially folded screen has an active division. Keep content on
+        // opposite sides even if available width is reduced by system bars.
+        if !geometry.reservedRegions(kind: .division).isEmpty { return true }
+        // An inactive division identifies an unobstructed folding region,
+        // allowing the wide layout to stay stable when the hinge opens.
+        let hasFold = !geometry.reservedRegions(kind: .division, options: .includeInactive).isEmpty
+        return !typeSize.isAccessibilitySize && (geometry.size.width >= 600 || (hasFold && geometry.size.width >= 520))
+    }
+}
+
 struct Card<Content: View>: View {
     @ViewBuilder var content: Content
     var body: some View {
@@ -104,8 +163,8 @@ struct ActionRow: View {
                 .background(Theme.accent.opacity(0.075), in: RoundedRectangle(cornerRadius: 13))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 5) {
-                Text(title).font(.body.weight(.semibold)).foregroundStyle(.primary)
-                if !subtitle.isEmpty { Text(subtitle).font(.subheadline).foregroundStyle(.secondary) }
+                Text(title).font(.body.weight(.semibold)).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
+                if !subtitle.isEmpty { Text(subtitle).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
@@ -114,6 +173,31 @@ struct ActionRow: View {
         .contentShape(Rectangle())
     }
 }
+struct LibraryRow: View {
+    let icon: String
+    let title: String
+    var subtitle: String = ""
+    var completed = false
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Image(systemName: icon)
+                .foregroundStyle(completed ? Color.green : Theme.accent)
+                .font(.body.weight(.semibold))
+                .frame(width: 28)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.body.weight(.medium)).fixedSize(horizontal: false, vertical: true)
+                if !subtitle.isEmpty {
+                    Text(subtitle).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 5)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 struct PrimaryButton: View {
     let title: String
     var systemImage: String? = nil
@@ -122,7 +206,7 @@ struct PrimaryButton: View {
         Button(action: action) {
             HStack {
                 if let systemImage { Image(systemName: systemImage).accessibilityHidden(true) }
-                Text(title).fontWeight(.semibold)
+                Text(title).fontWeight(.semibold).fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 5)
             .frame(maxWidth: .infinity)
@@ -151,77 +235,38 @@ struct CrossMark: View {
 struct JourneyView: View {
     @EnvironmentObject private var store: StudyStore
     @Binding var tab: MainView.MainTab
+    let onLearn: (LearnDestination) -> Void
+    let onPrayer: (PrayerDestination) -> Void
     private var dailyPrayer: Prayer? {
         let library = store.curriculum.prayers.filter { $0.category == "Daily life" || $0.category == "Confirmation" || $0.category == "Essentials" }
         guard !library.isEmpty else { return nil }
         let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
         return library[(day - 1) % library.count]
     }
+    @ScaledMetric(relativeTo: .largeTitle) private var heroFont = 44.0
     var body: some View {
-        Screen {
-            ZStack(alignment: .trailing) {
-                RoundedRectangle(cornerRadius: 27).fill(
-                    LinearGradient(colors: [Theme.dark, Theme.slate], startPoint: .topLeading, endPoint: .bottomTrailing)
-                )
-                CrossMark().frame(width: 78, height: 112).padding(.trailing, 28).opacity(0.20)
-                VStack(alignment: .leading, spacing: 12) {
-                    Label("ADULT CONFIRMATION", systemImage: "flame.fill")
-                        .font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(Theme.gold)
-                    Text("Sealed").font(.system(size: 48, weight: .regular, design: .serif))
-                        .foregroundStyle(.white).accessibilityAddTraits(.isHeader)
-                    Text("Grow in faith. Receive the Spirit. Live as Christ’s witness.")
-                        .font(.body).foregroundStyle(.white.opacity(0.84))
-                        .fixedSize(horizontal: false, vertical: true)
-                    ProgressView(value: store.progress).tint(Theme.gold)
-                        .accessibilityLabel("Course progress")
-                    Text("\(store.completedCount) of \(store.curriculum.lessons.count) lessons complete")
-                        .font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.85))
-                }
-                .padding(24).frame(maxWidth: .infinity, alignment: .leading)
-            }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 285), spacing: 16)], spacing: 16) {
-                Card {
-                    SectionTitle(title: "Continue your journey")
-                    if let lesson = store.nextLesson {
-                        Text(lesson.section).font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
-                        Text(lesson.title).font(.title3.weight(.semibold))
-                        Text(lesson.subtitle).foregroundStyle(.secondary)
-                        NavigationLink { LessonView(lesson: lesson) } label: {
-                            Label("Continue lesson", systemImage: "arrow.right").frame(maxWidth: .infinity)
-                        }.buttonStyle(.borderedProminent).tint(Theme.accent).controlSize(.large)
-                    } else {
-                        Text("You’ve read every lesson. Keep growing through prayer and review.")
-                        Button("Review the course") { tab = .learn }.buttonStyle(.borderedProminent)
-                    }
-                }
-                Card {
-                    SectionTitle(title: "Your preparation")
-                    Text("\(store.checkedCount) of \(store.curriculum.checklist.count) planning steps")
-                        .font(.title3.weight(.semibold))
-                    ProgressView(value: Double(store.checkedCount), total: Double(max(1, store.curriculum.checklist.count))).tint(Theme.accent)
-                    if let date = store.state.confirmationDate {
-                        Label(date.formatted(date: .abbreviated, time: .omitted), systemImage: "calendar").foregroundStyle(.secondary)
-                    } else { Text("Set your Confirmation date and parish details when you know them.").font(.subheadline).foregroundStyle(.secondary) }
-                    Button("Open preparation") { tab = .prepare }.buttonStyle(.bordered)
-                }
-            }
+        AdaptivePanels {
+            hero
+            continueCard
             if let prayer = dailyPrayer {
                 SectionTitle(title: "A moment for prayer")
-                NavigationLink { PrayerDetail(prayer: prayer) } label: {
+                Button { onPrayer(.prayer(prayer.id)) } label: {
                     Card { ActionRow(icon: "hands.sparkles", title: prayer.title, subtitle: "Pause and pray today") }
                 }.buttonStyle(.plain)
             }
+        } secondary: {
+            preparationCard
             SectionTitle(title: "Explore")
             Card {
-                NavigationLink { FlashcardsView(questions: store.curriculum.questions) } label: {
+                Button { onLearn(.flashcards) } label: {
                     ActionRow(icon: "rectangle.on.rectangle.angled", title: "Flashcards", subtitle: "Recall key Catholic teachings")
                 }.buttonStyle(.plain)
                 Divider()
-                NavigationLink { QuizView(title: "Confirmation review", key: "final", questions: store.curriculum.questions) } label: {
+                Button { onLearn(.review) } label: {
                     ActionRow(icon: "checkmark.seal", title: "Practice review", subtitle: "48 questions with explanations")
                 }.buttonStyle(.plain)
                 Divider()
-                NavigationLink { HandbookView() } label: {
+                Button { onLearn(.handbook) } label: {
                     ActionRow(icon: "book.closed", title: "Faith handbook", subtitle: "Gifts, fruits, commandments and virtues")
                 }.buttonStyle(.plain)
             }
@@ -232,8 +277,63 @@ struct JourneyView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink { SettingsView() } label: { Image(systemName: "gearshape").accessibilityLabel("Settings") }
+                NavigationLink { SettingsView() } label: { Label("Settings", systemImage: "gearshape") }
             }
+        }
+    }
+
+    private var hero: some View {
+        ZStack(alignment: .trailing) {
+            RoundedRectangle(cornerRadius: 27).fill(
+                LinearGradient(colors: [Theme.dark, Theme.slate], startPoint: .topLeading, endPoint: .bottomTrailing)
+            )
+            CrossMark().frame(width: 78, height: 112).padding(.trailing, 22).opacity(0.20)
+            VStack(alignment: .leading, spacing: 12) {
+                Label("ADULT CONFIRMATION", systemImage: "flame.fill")
+                    .font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(Theme.gold)
+                Text("Sealed").font(.system(size: heroFont, weight: .regular, design: .serif))
+                    .foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+                Text("Grow in faith. Receive the Spirit. Live as Christ’s witness.")
+                    .font(.body).foregroundStyle(.white.opacity(0.84))
+                    .fixedSize(horizontal: false, vertical: true)
+                ProgressView(value: store.progress).tint(Theme.gold)
+                    .accessibilityLabel("Course progress")
+                Text("\(store.completedCount) of \(store.curriculum.lessons.count) lessons complete")
+                    .font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.85))
+            }
+            .padding(22).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var continueCard: some View {
+        Card {
+            SectionTitle(title: "Continue your journey")
+            if let lesson = store.nextLesson {
+                Text(lesson.section).font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
+                Text(lesson.title).font(.title3.weight(.semibold))
+                Text(lesson.subtitle).foregroundStyle(.secondary)
+                Button { onLearn(.lesson(lesson.id)) } label: {
+                    Label("Continue lesson", systemImage: "arrow.right").frame(maxWidth: .infinity)
+                }.buttonStyle(.borderedProminent).tint(Theme.accent).controlSize(.large)
+            } else {
+                Text("You’ve read every lesson. Keep growing through prayer and review.")
+                Button("Review the course") { tab = .learn }.buttonStyle(.borderedProminent)
+            }
+        }
+    }
+
+    private var preparationCard: some View {
+        Card {
+            SectionTitle(title: "Your preparation")
+            Text("\(store.checkedCount) of \(store.curriculum.checklist.count) planning steps")
+                .font(.title3.weight(.semibold))
+            ProgressView(value: Double(store.checkedCount), total: Double(max(1, store.curriculum.checklist.count))).tint(Theme.accent)
+            if let date = store.state.confirmationDate {
+                Label(date.formatted(date: .abbreviated, time: .omitted), systemImage: "calendar").foregroundStyle(.secondary)
+            } else {
+                Text("Set your Confirmation date and parish details when you know them.").font(.subheadline).foregroundStyle(.secondary)
+            }
+            Button("Open preparation") { tab = .prepare }.buttonStyle(.bordered)
         }
     }
 }

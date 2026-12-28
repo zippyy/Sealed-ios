@@ -1,7 +1,13 @@
 import SwiftUI
 
+enum PrayerDestination: Hashable {
+    case prayer(String), rosary
+}
+
 struct PrayerLibraryView: View {
     @EnvironmentObject private var store: StudyStore
+    @Binding var selection: PrayerDestination?
+    @Binding var preferredColumn: NavigationSplitViewColumn
     @State private var search = ""
     @State private var favoritesOnly = false
     private let categories = ["Essentials", "Confirmation", "Reconciliation", "Daily life", "Marian"]
@@ -11,44 +17,77 @@ struct PrayerLibraryView: View {
                 (search.isEmpty || "\(prayer.title) \(prayer.category) \(prayer.text)".localizedCaseInsensitiveContains(search))
         }
     }
+
     var body: some View {
-        Screen {
-            if search.isEmpty && !favoritesOnly {
-                NavigationLink { RosaryView() } label: {
-                    HStack(spacing: 18) {
-                        Image(systemName: "circle.dotted.circle").font(.system(size: 44, weight: .light)).foregroundStyle(Theme.gold).accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Pray the Rosary").font(.system(.title2, design: .serif, weight: .semibold))
-                            Text("Guided mysteries and bead-by-bead prayer").font(.subheadline).foregroundStyle(.white.opacity(0.85))
+        NavigationSplitView(preferredCompactColumn: $preferredColumn) {
+            List(selection: $selection) {
+                Section {
+                    if search.isEmpty && !favoritesOnly {
+                        NavigationLink(value: PrayerDestination.rosary) {
+                            LibraryRow(icon: "circle.dotted.circle", title: "Pray the Rosary", subtitle: "Guided mysteries and bead-by-bead prayer")
                         }
-                        Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").accessibilityHidden(true)
                     }
-                    .foregroundStyle(.white).padding(20)
-                    .background(Theme.dark, in: RoundedRectangle(cornerRadius: 22))
-                }.buttonStyle(.plain)
-            }
-            Toggle("Favorites only", isOn: $favoritesOnly).padding(14)
-                .background(Theme.panel, in: RoundedRectangle(cornerRadius: 16))
-            if filtered.isEmpty {
-                ContentUnavailableView("No matching prayers", systemImage: "hands.sparkles", description: Text("Try another search or turn off Favorites only."))
-            }
-            ForEach(categories, id: \.self) { category in
-                let matches = filtered.filter { $0.category == category }
-                if !matches.isEmpty {
-                    SectionTitle(title: category)
-                    Card {
-                        ForEach(matches) { prayer in
-                            NavigationLink { PrayerDetail(prayer: prayer) } label: {
-                                ActionRow(icon: store.state.prayerFavorites.contains(prayer.id) ? "heart.fill" : "book", title: prayer.title, subtitle: "")
-                            }.buttonStyle(.plain)
-                            if prayer.id != matches.last?.id { Divider() }
+                    Toggle("Favorites only", isOn: $favoritesOnly)
+                }
+                if filtered.isEmpty {
+                    Section {
+                        ContentUnavailableView("No matching prayers", systemImage: "hands.sparkles",
+                                               description: Text("Try another search or turn off Favorites only."))
+                    }
+                }
+                ForEach(categories, id: \.self) { category in
+                    let matches = filtered.filter { $0.category == category }
+                    if !matches.isEmpty {
+                        Section(category) {
+                            ForEach(matches) { prayer in
+                                NavigationLink(value: PrayerDestination.prayer(prayer.id)) {
+                                    LibraryRow(icon: store.state.prayerFavorites.contains(prayer.id) ? "heart.fill" : "book",
+                                               title: prayer.title)
+                                }
+                            }
                         }
                     }
                 }
             }
-        }.navigationTitle("Prayer")
+            .navigationTitle("Prayer")
+            .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $search, prompt: "Find a prayer or devotion")
+        } detail: {
+            NavigationStack {
+                detail.id(selection)
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    @ViewBuilder private var detail: some View {
+        switch selection {
+        case .prayer(let id):
+            if let prayer = store.curriculum.prayers.first(where: { $0.id == id }) {
+                PrayerDetail(prayer: prayer)
+            } else { placeholder }
+        case .rosary:
+            RosaryView()
+        case nil:
+            placeholder
+        }
+    }
+
+    private var placeholder: some View {
+        Screen {
+            Card {
+                Label("A moment for prayer", systemImage: "hands.sparkles").font(.title2.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                Text("Choose a prayer, prepare for confession, or spend time meditating on the mysteries of the Rosary.")
+                    .foregroundStyle(.secondary)
+                PrimaryButton(title: "Pray the Rosary", systemImage: "circle.dotted.circle") {
+                    selection = .rosary
+                    preferredColumn = .detail
+                }
+            }
+        }
+        .navigationTitle("Prayer library")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 struct PrayerDetail: View {
@@ -75,17 +114,19 @@ struct PrayerDetail: View {
                 }.buttonStyle(.borderedProminent).controlSize(.large)
             }
         }
-        .navigationTitle("Prayer")
+        .navigationTitle(prayer.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { store.togglePrayer(prayer.id) } label: {
-                    Image(systemName: store.state.prayerFavorites.contains(prayer.id) ? "heart.fill" : "heart")
-                        .accessibilityLabel(store.state.prayerFavorites.contains(prayer.id) ? "Remove favorite" : "Add favorite")
+                    Label(store.state.prayerFavorites.contains(prayer.id) ? "Remove favorite" : "Add favorite",
+                          systemImage: store.state.prayerFavorites.contains(prayer.id) ? "heart.fill" : "heart")
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                ShareLink(item: "\(prayer.title)\n\n\(prayer.text)").accessibilityLabel("Share prayer")
+                ShareLink(item: "\(prayer.title)\n\n\(prayer.text)") {
+                    Label("Share prayer", systemImage: "square.and.arrow.up")
+                }
             }
         }
     }
@@ -202,7 +243,7 @@ struct RosaryView: View {
         .toolbar {
             if active && !complete {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Restart") { confirmRestart = true }
+                    Button { confirmRestart = true } label: { Label("Restart", systemImage: "arrow.counterclockwise") }
                 }
             }
         }
@@ -215,6 +256,8 @@ struct RosaryView: View {
 
 struct SaintsView: View {
     @EnvironmentObject private var store: StudyStore
+    @State private var selection: String?
+    @State private var preferredColumn: NavigationSplitViewColumn = .sidebar
     @State private var search = ""
     @State private var favoritesOnly = false
     private var filtered: [Saint] {
@@ -223,43 +266,59 @@ struct SaintsView: View {
             (search.isEmpty || "\($0.name) \($0.focus) \($0.summary)".localizedCaseInsensitiveContains(search))
         }
     }
+
     var body: some View {
-        Screen {
-            Card {
-                SectionTitle(title: "Find a companion in faith")
-                Text("Explore witnesses to holiness whose lives speak to your own. Ask your parish whether choosing a Confirmation name is part of its practice.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-                if let saint = store.chosenSaint {
-                    NavigationLink { SaintDetail(saint: saint) } label: {
-                        ActionRow(icon: "star.fill", title: saint.name, subtitle: "Your selected saint")
-                    }.buttonStyle(.plain)
-                }
-            }
-            Toggle("Favorites only", isOn: $favoritesOnly).padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 16))
-            if filtered.isEmpty { ContentUnavailableView("No matching saints", systemImage: "person.crop.circle") }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 13)], spacing: 13) {
-                ForEach(filtered) { saint in
-                    NavigationLink { SaintDetail(saint: saint) } label: {
-                        Card {
-                            HStack {
-                                Image(systemName: "person.crop.circle.badge.checkmark")
-                                    .font(.system(size: 28)).foregroundStyle(Theme.accent).accessibilityHidden(true)
-                                Spacer()
-                                if store.state.selectedSaint == saint.id {
-                                    Image(systemName: "checkmark.seal.fill").foregroundStyle(.green).accessibilityLabel("Selected saint")
-                                } else if store.state.saintFavorites.contains(saint.id) {
-                                    Image(systemName: "heart.fill").foregroundStyle(Theme.accent).accessibilityLabel("Favorite")
-                                }
-                            }
-                            Text(saint.name).font(.system(.title3, design: .serif, weight: .semibold)).foregroundStyle(.primary)
-                            Text(saint.focus).font(.subheadline).foregroundStyle(.secondary)
-                            Text(saint.feast).font(.caption).foregroundStyle(Theme.accent)
+        NavigationSplitView(preferredCompactColumn: $preferredColumn) {
+            List(selection: $selection) {
+                Section {
+                    if let saint = store.chosenSaint {
+                        Button {
+                            selection = saint.id
+                            preferredColumn = .detail
+                        } label: {
+                            LibraryRow(icon: "star.fill", title: saint.name, subtitle: "Your selected saint")
                         }
-                    }.buttonStyle(.plain)
+                    }
+                    Toggle("Favorites only", isOn: $favoritesOnly)
+                }
+                if filtered.isEmpty {
+                    Section { ContentUnavailableView("No matching saints", systemImage: "person.crop.circle") }
+                }
+                Section("Saints") {
+                    ForEach(filtered) { saint in
+                        NavigationLink(value: saint.id) {
+                            LibraryRow(icon: store.state.selectedSaint == saint.id ? "checkmark.seal.fill" :
+                                       (store.state.saintFavorites.contains(saint.id) ? "heart.fill" : "person.crop.circle"),
+                                       title: saint.name,
+                                       subtitle: "\(saint.focus) · \(saint.feast)",
+                                       completed: store.state.selectedSaint == saint.id)
+                        }
+                    }
                 }
             }
-        }.navigationTitle("Saints")
+            .navigationTitle("Saints")
+            .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $search, prompt: "Search saints or interests")
+        } detail: {
+            NavigationStack {
+                if let id = selection, let saint = store.curriculum.saints.first(where: { $0.id == id }) {
+                    SaintDetail(saint: saint).id(id)
+                } else {
+                    Screen {
+                        Card {
+                            SectionTitle(title: "Find a companion in faith")
+                            Text("Explore witnesses to holiness whose lives speak to your own. Choose a profile from the list to learn about their witness, feast day and reflection.")
+                                .foregroundStyle(.secondary)
+                            Text("Ask your parish whether choosing a Confirmation name is part of its practice.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .navigationTitle("Confirmation saints")
+                    .navigationBarTitleDisplayMode(.inline)
+                }
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
     }
 }
 struct SaintDetail: View {
@@ -288,13 +347,13 @@ struct SaintDetail: View {
             Text("Saint names and feast observances vary by local calendar and parish custom. This is your personal choice, not parish approval.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
-        .navigationTitle("Saint profile")
+        .navigationTitle(saint.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { store.toggleSaint(saint.id) } label: {
-                    Image(systemName: store.state.saintFavorites.contains(saint.id) ? "heart.fill" : "heart")
-                        .accessibilityLabel(store.state.saintFavorites.contains(saint.id) ? "Remove favorite" : "Add favorite")
+                    Label(store.state.saintFavorites.contains(saint.id) ? "Remove favorite" : "Add favorite",
+                          systemImage: store.state.saintFavorites.contains(saint.id) ? "heart.fill" : "heart")
                 }
             }
         }

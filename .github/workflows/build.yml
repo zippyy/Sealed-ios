@@ -8,23 +8,37 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
-    timeout-minutes: 25
+    runs-on: xcode-27
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Select Xcode 27 and verify iOS SDK
+        run: |
+          # Prefer the stable 27.2 toolchain with the iPhone Duo simulator.
+          if [ -d /Applications/Xcode_27.2.app/Contents/Developer ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          fi
+          bash scripts/verify-xcode.sh
       - name: Validate curriculum and project
         run: python3 scripts/validate.py
-      - name: Show Xcode version
-        run: xcodebuild -version
-      - name: Compile for iOS Simulator
+      - name: Compile for iOS 27 Simulator
         run: |
           xcodebuild -project Sealed.xcodeproj -scheme Sealed -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$PWD/build/Simulator" CODE_SIGNING_ALLOWED=NO build
-      - name: Compile and package device IPA
+      - name: Compile and package device IPA with iOS 27 SDK
         run: bash scripts/build-ipa.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Sealed-unsigned-IPA
           path: build/Sealed-unsigned.ipa
           if-no-files-found: error
+      - name: Launch on iPhone Duo simulator
+        timeout-minutes: 8
+        run: python3 scripts/smoke-duo.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Sealed-iPhone-Duo-smoke
+          path: build/duo-smoke/
+          if-no-files-found: ignore

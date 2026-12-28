@@ -1,7 +1,14 @@
 import SwiftUI
 
+/// These destinations are independent of the current display pose.
+enum LearnDestination: Hashable {
+    case lesson(String), flashcards, review, handbook
+}
+
 struct LearnView: View {
     @EnvironmentObject private var store: StudyStore
+    @Binding var selection: LearnDestination?
+    @Binding var preferredColumn: NavigationSplitViewColumn
     @State private var search = ""
     @State private var section = "All"
     private let sections = ["All", "Foundations", "Sacramental Life", "Confirmation", "Discipleship"]
@@ -12,66 +19,101 @@ struct LearnView: View {
         }
     }
     var body: some View {
-        Screen {
-            Card {
-                SectionTitle(title: "Your course", subtitle: "Study at your own pace, with readings, reflection and practice.")
-                ProgressView(value: store.progress).tint(Theme.accent)
-                Text("\(store.completedCount) of \(store.curriculum.lessons.count) lessons complete")
-                    .font(.subheadline).foregroundStyle(.secondary)
-            }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(sections, id: \.self) { name in
-                        Button {
-                            section = name
-                        } label: {
-                            Text(name).font(.subheadline.weight(.medium))
-                                .padding(.horizontal, 13).padding(.vertical, 10)
-                                .foregroundStyle(section == name ? Color.white : Color.primary)
-                                .background(section == name ? Theme.accent : Theme.panel, in: Capsule())
-                        }.buttonStyle(.plain)
-                        .accessibilityAddTraits(section == name ? .isSelected : [])
+        // A single navigation tree collapses on the outer screen and expands
+        // into two simultaneously usable columns on the inner display.
+        NavigationSplitView(preferredCompactColumn: $preferredColumn) {
+            List(selection: $selection) {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Your course").font(.headline)
+                        ProgressView(value: store.progress).tint(Theme.accent)
+                        Text("\(store.completedCount) of \(store.curriculum.lessons.count) lessons complete")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }.padding(.vertical, 6)
+                    Picker("Section", selection: $section) {
+                        ForEach(sections, id: \.self) { name in Text(name).tag(name) }
+                    }.pickerStyle(.menu)
+                }
+                if filtered.isEmpty {
+                    Section { ContentUnavailableView.search(text: search) }
+                }
+                ForEach(sections.filter { $0 != "All" }, id: \.self) { category in
+                    let matches = filtered.filter { $0.section == category }
+                    if !matches.isEmpty {
+                        Section(category) {
+                            ForEach(matches) { lesson in
+                                NavigationLink(value: LearnDestination.lesson(lesson.id)) {
+                                    LibraryRow(icon: store.state.completedLessons.contains(lesson.id) ? "checkmark.circle.fill" : icon(for: lesson.section),
+                                               title: lesson.title, subtitle: "\(lesson.minutes) min · \(lesson.subtitle)",
+                                               completed: store.state.completedLessons.contains(lesson.id))
+                                }
+                            }
+                        }
                     }
                 }
-            }
-            if filtered.isEmpty {
-                ContentUnavailableView.search(text: search)
-            }
-            ForEach(sections.filter { $0 != "All" }, id: \.self) { category in
-                let matches = filtered.filter { $0.section == category }
-                if !matches.isEmpty {
-                    SectionTitle(title: category)
-                    Card {
-                        ForEach(matches) { lesson in
-                            NavigationLink { LessonView(lesson: lesson) } label: {
-                                ActionRow(icon: icon(for: lesson.section), title: lesson.title,
-                                          subtitle: "\(lesson.minutes) min · \(lesson.subtitle)",
-                                          completed: store.state.completedLessons.contains(lesson.id))
-                            }.buttonStyle(.plain)
-                            if lesson.id != matches.last?.id { Divider() }
+                if search.isEmpty {
+                    Section("Study tools") {
+                        NavigationLink(value: LearnDestination.flashcards) {
+                            LibraryRow(icon: "rectangle.on.rectangle.angled", title: "Flashcards", subtitle: "Practice all concepts")
+                        }
+                        NavigationLink(value: LearnDestination.review) {
+                            LibraryRow(icon: "checkmark.seal", title: "Full practice review", subtitle: bestDescription("final"))
+                        }
+                        NavigationLink(value: LearnDestination.handbook) {
+                            LibraryRow(icon: "books.vertical", title: "Faith handbook", subtitle: "Quick reference")
                         }
                     }
                 }
             }
-            if search.isEmpty {
-                SectionTitle(title: "Study tools")
-                Card {
-                    NavigationLink { FlashcardsView(questions: store.curriculum.questions) } label: {
-                        ActionRow(icon: "rectangle.on.rectangle.angled", title: "Flashcards", subtitle: "Practice all concepts")
-                    }.buttonStyle(.plain)
-                    Divider()
-                    NavigationLink { QuizView(title: "Confirmation review", key: "final", questions: store.curriculum.questions) } label: {
-                        ActionRow(icon: "checkmark.seal", title: "Full practice review", subtitle: bestDescription("final"))
-                    }.buttonStyle(.plain)
-                    Divider()
-                    NavigationLink { HandbookView() } label: {
-                        ActionRow(icon: "books.vertical", title: "Faith handbook", subtitle: "Quick reference")
-                    }.buttonStyle(.plain)
+            .navigationTitle("Learn")
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $search, prompt: "Search lessons or teachings")
+        } detail: {
+            NavigationStack {
+                detail
+                    .id(selection)
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    @ViewBuilder private var detail: some View {
+        switch selection {
+        case .lesson(let id):
+            if let lesson = store.curriculum.lessons.first(where: { $0.id == id }) {
+                LessonView(lesson: lesson, onNext: { next in
+                    selection = .lesson(next.id)
+                    preferredColumn = .detail
+                })
+            } else { coursePlaceholder }
+        case .flashcards:
+            FlashcardsView(questions: store.curriculum.questions)
+        case .review:
+            QuizView(title: "Confirmation review", key: "final", questions: store.curriculum.questions)
+        case .handbook:
+            HandbookView()
+        case nil:
+            coursePlaceholder
+        }
+    }
+
+    private var coursePlaceholder: some View {
+        Screen {
+            Card {
+                Label("Study at your own pace", systemImage: "book.fill").font(.title2.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                Text("Choose a lesson or a study tool from the course list. Your progress and personal reflections remain saved.")
+                    .foregroundStyle(.secondary)
+                if let next = store.nextLesson {
+                    PrimaryButton(title: "Continue: \(next.title)", systemImage: "arrow.right") {
+                        selection = .lesson(next.id)
+                        preferredColumn = .detail
+                    }
                 }
             }
         }
-        .navigationTitle("Learn")
-        .searchable(text: $search, prompt: "Search lessons or teachings")
+        .navigationTitle("Your course")
+        .navigationBarTitleDisplayMode(.inline)
     }
     private func bestDescription(_ key: String) -> String {
         if let best = store.state.quizResults[key] { return "Best: \(best.correct)/\(best.total) · Retake anytime" }
@@ -90,6 +132,7 @@ struct LearnView: View {
 struct LessonView: View {
     @EnvironmentObject private var store: StudyStore
     let lesson: Lesson
+    var onNext: ((Lesson) -> Void)? = nil
     @ScaledMetric(relativeTo: .body) private var paragraphSize = 18.0
     private var reflection: Binding<String> {
         Binding(get: { store.state.reflections[lesson.id, default: ""] }, set: { store.state.reflections[lesson.id] = $0 })
@@ -157,13 +200,20 @@ struct LessonView: View {
             if let index = store.curriculum.lessons.firstIndex(where: { $0.id == lesson.id }),
                index + 1 < store.curriculum.lessons.count {
                 let next = store.curriculum.lessons[index + 1]
-                NavigationLink { LessonView(lesson: next) } label: {
-                    ActionRow(icon: "arrow.right", title: "Next: \(next.title)", subtitle: next.subtitle)
-                        .padding(16).background(Theme.panel, in: RoundedRectangle(cornerRadius: 18))
-                }.buttonStyle(.plain)
+                if let onNext {
+                    Button { onNext(next) } label: {
+                        ActionRow(icon: "arrow.right", title: "Next: \(next.title)", subtitle: next.subtitle)
+                            .padding(16).background(Theme.panel, in: RoundedRectangle(cornerRadius: 18))
+                    }.buttonStyle(.plain)
+                } else {
+                    NavigationLink { LessonView(lesson: next) } label: {
+                        ActionRow(icon: "arrow.right", title: "Next: \(next.title)", subtitle: next.subtitle)
+                            .padding(16).background(Theme.panel, in: RoundedRectangle(cornerRadius: 18))
+                    }.buttonStyle(.plain)
+                }
             }
         }
-        .navigationTitle("Lesson")
+        .navigationTitle(lesson.title)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
     }

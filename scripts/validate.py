@@ -62,5 +62,18 @@ with image.open("rb") as f:
 assert header[:8]==b"\x89PNG\r\n\x1a\n"
 assert struct.unpack(">II",header[16:24])==(1024,1024)
 assert header[25]==2, "RGB PNG without alpha required"
+# Preserve the existing app identity and require the iOS 27 toolchain in CI.
+assert 'PRODUCT_BUNDLE_IDENTIFIER = "com.zippyy.sealed.confirmation"' in project
+assert 'MARKETING_VERSION = "1.1.0"' in project
+assert 'CURRENT_PROJECT_VERSION = "2"' in project
+assert "runs-on: xcode-27" in (root / ".github/workflows/build.yml").read_text()
+assert "ArrangementView" in (app / "SealedApp.swift").read_text()
+assert "reservedRegions(kind: .division" in (app / "SealedApp.swift").read_text()
+for name in ["Learning.swift", "PrayerAndSaints.swift"]:
+    assert "NavigationSplitView" in (app / name).read_text()
+for swift in app.glob("*.swift"):
+    source = swift.read_text()
+    assert "UIScreen.main" not in source, swift
+    assert "userInterfaceIdiom" not in source, swift
 print(f"PASS: {len(data['lessons'])} lessons, {len(ids)} questions, {len(data['prayers'])} prayers/guides, {len(data['saints'])} saints, {len(declared)} project objects, app icon, scheme and privacy manifest.")
 print("NOTE: This validation does not compile Swift or execute the iOS app. Use Xcode or the macOS GitHub Actions workflow.")

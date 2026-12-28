@@ -2,16 +2,17 @@ import SwiftUI
 
 struct PrepareView: View {
     @EnvironmentObject private var store: StudyStore
+    let onBrowseSaints: () -> Void
     private var dateBinding: Binding<Date> {
         Binding(get: { store.state.confirmationDate ?? Date() }, set: { store.state.confirmationDate = $0 })
     }
     var body: some View {
-        Screen {
+        AdaptivePanels {
             Card {
                 SectionTitle(title: "My sacramental path")
                 Picker("Sacramental background", selection: $store.state.path) {
                     ForEach(JourneyPath.allCases) { path in Text(path.rawValue).tag(path) }
-                }.pickerStyle(.navigationLink)
+                }.pickerStyle(.menu)
                 Text(store.state.path.guidance).font(.subheadline).foregroundStyle(.secondary)
                 Divider()
                 TextField("Parish or church name", text: $store.state.parish)
@@ -22,7 +23,10 @@ struct PrepareView: View {
                     set: { store.state.confirmationDate = $0 ? Date() : nil }
                 ))
                 if store.state.confirmationDate != nil {
-                    DatePicker("Confirmation date", selection: dateBinding, displayedComponents: .date)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Confirmation date").font(.subheadline.weight(.medium))
+                        DatePicker("Confirmation date", selection: dateBinding, displayedComponents: .date).labelsHidden()
+                    }
                     if let date = store.state.confirmationDate {
                         let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: Calendar.current.startOfDay(for: date)).day ?? 0
                         if days >= 0 {
@@ -43,10 +47,11 @@ struct PrepareView: View {
                     ActionRow(icon: "person.2", title: "Sponsor guide", subtitle: "Eligibility and questions to discuss")
                 }.buttonStyle(.plain)
                 Divider()
-                NavigationLink { SaintsView() } label: {
+                Button(action: onBrowseSaints) {
                     ActionRow(icon: "person.crop.circle", title: store.chosenSaint?.name ?? "Explore Confirmation saints", subtitle: store.chosenSaint == nil ? "Find an inspiring witness" : "Your selected saint")
                 }.buttonStyle(.plain)
             }
+        } secondary: {
             Card {
                 SectionTitle(title: "Preparation checklist", subtitle: "Personal planning, not a parish approval or religious requirement tracker.")
                 ProgressView(value: Double(store.checkedCount), total: Double(max(1, store.curriculum.checklist.count))).tint(Theme.accent)
@@ -230,7 +235,7 @@ struct JournalView: View {
         .toolbar {
             if !store.state.journal.isEmpty || !reflectionEntries.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
-                    ShareLink(item: export).accessibilityLabel("Export private journal and reflections")
+                    ShareLink(item: export) { Label("Export journal", systemImage: "square.and.arrow.up") }
                 }
             }
         }
@@ -256,7 +261,7 @@ struct JournalEditor: View {
         .navigationTitle(existing ? "Edit reflection" : "New reflection")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Label("Cancel", systemImage: "xmark") } }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") {
                     if let index = store.state.journal.firstIndex(where: { $0.id == entry.id }) {
@@ -317,7 +322,7 @@ struct SettingsView: View {
                     if source.id != store.curriculum.sources.last?.id { Divider() }
                 }
             }
-            Text("Sealed · Version 1.0").font(.caption).foregroundStyle(.secondary)
+            Text("Sealed · Version 1.1").font(.caption).foregroundStyle(.secondary)
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
